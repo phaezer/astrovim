@@ -1,5 +1,3 @@
-if true then return {} end -- WARN: REMOVE THIS LINE TO ACTIVATE THIS FILE
-
 -- AstroCore provides a central place to modify mappings, vim options, autocommands, and more!
 -- Configuration documentation can be found with `:h astrocore`
 -- NOTE: We highly recommend setting up the Lua Language Server (`:LspInstall lua_ls`)
@@ -23,20 +21,10 @@ return {
     diagnostics = {
       virtual_text = true,
       underline = true,
+      -- virtual_lines = true,
     },
     -- passed to `vim.filetype.add`
-    filetypes = {
-      -- see `:h vim.filetype.add` for usage
-      extension = {
-        foo = "fooscript",
-      },
-      filename = {
-        [".foorc"] = "fooscript",
-      },
-      pattern = {
-        [".*/etc/foo/.*"] = "fooscript",
-      },
-    },
+    filetypes = {},
     -- vim options can be configured here
     options = {
       opt = { -- vim.opt.<key>
@@ -45,6 +33,18 @@ return {
         spell = false, -- sets vim.opt.spell
         signcolumn = "yes", -- sets vim.opt.signcolumn to yes
         wrap = false, -- sets vim.opt.wrap
+        guicursor = {
+          "n-c-sm:block-nCursor",
+          "i-ci-ve:ver25-iCursor",
+          "v-r-cr-o:hor20-Cursor",
+          "t:ver25-blinkon500-blinkoff500-TermCursor",
+        },
+        breakindent = true,
+        ignorecase = true,
+        smartcase = true,
+        smartindent = true,
+        updatetime = 250,
+        timeoutlen = 300,
       },
       g = { -- vim.g.<key>
         -- configure global vim variables (vim.g)
@@ -57,12 +57,9 @@ return {
     mappings = {
       -- first key is the mode
       n = {
-        -- second key is the lefthand side of the map
-
         -- navigate buffer tabs
         ["]b"] = { function() require("astrocore.buffer").nav(vim.v.count1) end, desc = "Next buffer" },
         ["[b"] = { function() require("astrocore.buffer").nav(-vim.v.count1) end, desc = "Previous buffer" },
-
         -- mappings seen under group name "Buffer"
         ["<Leader>bd"] = {
           function()
@@ -72,13 +69,35 @@ return {
           end,
           desc = "Close buffer from tabline",
         },
+        ["<Leader>z"] = { desc = "colors" },
 
-        -- tables with just a `desc` key will be registered with which-key if it's installed
-        -- this is useful for naming menus
-        -- ["<Leader>b"] = { desc = "Buffers" },
+        -- move lines
+        ["<A-j>"] = { "<cmd> m+ <cr>", desc = "move current line down" },
+        ["<A-k>"] = { "<cmd> m-- <cr>", desc = "move current line up" },
 
-        -- setting a mapping to false will disable it
-        -- ["<C-S>"] = false,
+        -- write buffer
+        ["<A-w>"] = { "<cmd>write<cr>", desc = "write buffer" },
+
+        -- macro remap
+        ["q"] = { "<nop>" },
+        ["Q"] = { "q", desc = "record macro" },
+        ["<C-Q>"] = { "Q", desc = "replay macro" },
+      },
+      v = {
+        -- indent
+        ["<"] = { "<gv", desc = "indent left" },
+        [">"] = { ">gv", desc = "indent right" },
+
+        -- move lines
+        ["<A-j>"] = { ":m '>+1<CR>gv=gv", desc = "move selected line down" },
+        ["<A-k>"] = { "m '<-2<CR>gv=gv", desc = "move selected line up" },
+      },
+      i = {
+        --use h,j,k,l to nav in insert mode
+        ["<A-h>"] = { "<Left>" },
+        ["<A-j>"] = { "<Right>" },
+        ["<A-k>"] = { "<Up>" },
+        ["<A-l>"] = { "<Left>" },
       },
     },
   },

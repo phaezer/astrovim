@@ -1,5 +1,16 @@
-if true then return end -- WARN: REMOVE THIS LINE TO ACTIVATE THIS FILE
+vim.cmd("colorscheme " .. (vim.env.NVIM_THEME or "catppuccin-macchiato"))
 
--- This will run last in the setup process.
--- This is just pure lua so anything that doesn't
--- fit in the normal config locations above can go here
+-- toggleterm mappings
+function _G.set_terminal_keymaps()
+  local opts = { noremap = true }
+  vim.api.nvim_buf_set_keymap(0, "t", "<esc><esc>", [[<C-\><C-n>]], opts)
+end
+
+vim.cmd "autocmd! TermOpen term://* lua set_terminal_keymaps()"
+
+-- enable mise
+require("vim.treesitter.query").add_predicate("is-mise?", function(_, _, bufnr, _)
+  local filepath = vim.api.nvim_buf_get_name(tonumber(bufnr) or 0)
+  local filename = vim.fn.fnamemodify(filepath, ":t")
+  return string.match(filename, ".*mise.*%.toml$") ~= nil
+end, { force = true, all = false })

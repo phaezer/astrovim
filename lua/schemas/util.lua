@@ -41,10 +41,3 @@ function M.fetch_gh_download_urls(owner, repo, path)
 end
 
 return M
-
--- return {
---   {
---     name = "Flux Kustomization"
---     url = "https://raw.githubusercontent.com/fluxcd/flux-schema/refs/heads/main/catalog/latest/kustomize.toolkit.fluxcd.io/kustomization_v1.json"
---   },
--- }

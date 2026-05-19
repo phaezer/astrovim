@@ -5,4 +5,16 @@ return {
     "pablopunk/pi.nvim",
     opts = {},
   },
+
+  {
+    "folke/sidekick.nvim",
+    opts = {
+      -- add any options here
+      cli = {
+        mux = {
+          enabled = false,
+        },
+      },
+    },
+  },
 }

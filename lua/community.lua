@@ -59,6 +59,7 @@ return {
   { import = "astrocommunity.motion.flash-nvim" },
   -- files
   { import = "astrocommunity.file-explorer.oil-nvim" },
+  { import = "astrocommunity.file-explorer.yazi-nvim" },
   -- ai
   { import = "astrocommunity.ai.copilotchat-nvim" },
   { import = "astrocommunity.ai.codecompanion-nvim" },
@@ -71,10 +72,15 @@ return {
   { import = "astrocommunity.colorscheme.tokyonight-nvim" },
   -- recipes
   { import = "astrocommunity.recipes.vscode-icons" },
-  { import = "astrocommunity.recipes.heirline-nvchad-statusline" },
+  -- { import = "astrocommunity.recipes.heirline-nvchad-statusline" },
   { import = "astrocommunity.recipes.heirline-vscode-winbar" },
   -- text / latex / markdown
   { import = "astrocommunity.pack.markdown" },
   { import = "astrocommunity.markdown-and-latex.markview-nvim" },
   { import = "astrocommunity.markdown-and-latex.vimtex" },
+  -- split and windows
+  { import = "astrocommunity.split-and-window.windows-nvim" },
+  -- media
+  { import = "astrocommunity.media.img-clip-nvim" },
+  { import = "astrocommunity.media.image-nvim" },
 }

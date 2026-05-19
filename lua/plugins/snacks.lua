@@ -20,7 +20,6 @@ return {
       enabled = true,
       indent = {
         char = "│",
-        -- char = '▎',
         only_scope = false,
         only_current = false,
         hl = hl.rainbow.names.indent,

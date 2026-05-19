@@ -10,6 +10,7 @@ return {
     -- build = 'nix run .#build-plugin',
     dependencies = "saghen/blink.download",
     config = function()
+      ---@diagnostic disable-next-line: missing-parameter
       require("kubectl").setup()
       vim.keymap.set(
         "n",

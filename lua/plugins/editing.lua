@@ -124,8 +124,10 @@ return {
     keys = {
       {
         "<leader>Y",
-        ---@diagnostic disable-next-line: undefined-global
-        function() Snacks.picker.yanky() end,
+        function()
+          ---@diagnostic disable-next-line: undefined-global
+          Snacks.picker.yanky()
+        end,
         mode = { "n", "x" },
         desc = "Open Yank History",
       },

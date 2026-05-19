@@ -40,6 +40,7 @@ return {
       GitAdd = "",
       GitChange = "",
       GitDelete = "",
+      Clock = "",
     },
     status = {
       separators = {
@@ -47,7 +48,7 @@ return {
         right = { "", "" }, -- separator for the right side of the statusline
         tab = { "", "" },
         mode = { "", "" },
-        scroll = { "", "" },
+        clock = { "", "" },
       },
       colors = function(hl)
         -- add new hl groups for heirline

@@ -83,6 +83,7 @@ return {
 
   {
     "gbprod/yanky.nvim",
+    lazy = false,
     dependencies = { "folke/snacks.nvim" },
     opts = {
       ring = {
@@ -122,7 +123,7 @@ return {
     },
     keys = {
       {
-        "<leader>y",
+        "<leader>Y",
         ---@diagnostic disable-next-line: undefined-global
         function() Snacks.picker.yanky() end,
         mode = { "n", "x" },

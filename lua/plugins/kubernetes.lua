@@ -19,4 +19,19 @@ return {
       )
     end,
   },
+
+  -- NOTE: provides auto schema detection
+  {
+    "cenk1cenk2/schema-companion.nvim",
+    dependencies = { "nvim-lua/plenary.nvim" },
+    opts = {},
+    init = function()
+      vim.keymap.set(
+        "n",
+        "<leader>ks",
+        '<cmd>lua require("schema-companion").select_schema()<cr>',
+        { noremap = true, silent = true, desc = "select schema" }
+      )
+    end,
+  },
 }

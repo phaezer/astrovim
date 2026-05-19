@@ -25,6 +25,14 @@ M.rainbow = {
   },
 }
 
+M.patched_themes = {}
+
+--- returns true if the current theme has been patched with additional highlight groups, false otherwise
+function M.theme_is_patched()
+  local current_theme = vim.g.colors_name
+  return M.patched_themes[current_theme] == true
+end
+
 local rb = M.rainbow
 
 -- populate the names
@@ -96,6 +104,7 @@ function M.patch_theme(pattern, opts)
       for group, value in pairs(opts.groups) do
         maybe_set_hl(group, value)
       end
+      M.patched_themes[pattern] = true
     end,
   })
 end

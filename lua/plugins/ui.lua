@@ -4,7 +4,7 @@ return {
   {
     "HiPhish/rainbow-delimiters.nvim",
     lazy = false,
-    enabled = false,
+    enabled = true,
     cond = not vim.g.vscode,
     config = function()
       ---@diagnostic disable-next-line: inject-field

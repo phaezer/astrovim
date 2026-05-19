@@ -5,22 +5,24 @@
 ---@type LazySpec
 return {
   "AstroNvim/astrocommunity",
-  -- packs
+  -- programming
   { import = "astrocommunity.pack.lua" },
   { import = "astrocommunity.pack.nix" },
   { import = "astrocommunity.pack.go" },
+  { import = "astrocommunity.pack.golangci-lint" },
   { import = "astrocommunity.pack.ansible" },
   { import = "astrocommunity.pack.python" },
   { import = "astrocommunity.pack.rust" },
+  { import = "astrocommunity.pack.bash" },
   { import = "astrocommunity.pack.terraform" },
   { import = "astrocommunity.pack.typescript" },
   { import = "astrocommunity.pack.sql" },
   { import = "astrocommunity.pack.toml" },
-  { import = "astrocommunity.pack.yaml" },
-  { import = "astrocommunity.pack.json" },
-  { import = "astrocommunity.pack.markdown" },
+  -- { import = "astrocommunity.pack.yaml" },
+  -- { import = "astrocommunity.pack.json" },
   { import = "astrocommunity.pack.html-css" },
   { import = "astrocommunity.pack.prettier" },
+  { import = "astrocommunity.programming-language-support.kulala-nvim" },
   -- { import = "astrocommunity.pack.rainbow-delimiter-indent-blankline" },
   -- editing
   { import = "astrocommunity.editing-support.conform-nvim" },
@@ -38,6 +40,7 @@ return {
   { import = "astrocommunity.completion.cmp-spell" },
   { import = "astrocommunity.completion.cmp-git" },
   -- git
+  { import = "astrocommunity.pack.diff-keybindings" },
   { import = "astrocommunity.git.neogit" },
   { import = "astrocommunity.git.diffview-nvim" },
   { import = "astrocommunity.git.gitgraph-nvim" },
@@ -57,9 +60,9 @@ return {
   -- files
   { import = "astrocommunity.file-explorer.oil-nvim" },
   -- ai
-  -- { import = "astrocommunity.ai.copilotchat-nvim" },
+  { import = "astrocommunity.ai.copilotchat-nvim" },
+  { import = "astrocommunity.ai.codecompanion-nvim" },
   { import = "astrocommunity.ai.sidekick-nvim" },
-  -- import/override with your plugins folder
   -- docker
   { import = "astrocommunity.docker.lazydocker" },
   -- themes
@@ -70,4 +73,8 @@ return {
   { import = "astrocommunity.recipes.vscode-icons" },
   { import = "astrocommunity.recipes.heirline-nvchad-statusline" },
   { import = "astrocommunity.recipes.heirline-vscode-winbar" },
+  -- text / latex / markdown
+  { import = "astrocommunity.pack.markdown" },
+  { import = "astrocommunity.markdown-and-latex.markview-nvim" },
+  { import = "astrocommunity.markdown-and-latex.vimtex" },
 }

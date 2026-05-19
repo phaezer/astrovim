@@ -14,3 +14,6 @@ require("vim.treesitter.query").add_predicate("is-mise?", function(_, _, bufnr, 
   local filename = vim.fn.fnamemodify(filepath, ":t")
   return string.match(filename, ".*mise.*%.toml$") ~= nil
 end, { force = true, all = false })
+
+-- schemas
+-- require("schemas").setup()

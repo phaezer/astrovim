@@ -55,9 +55,9 @@ return {
             rainbow = {
               base = palette.blue,
               bg = palette.base,
-              fg = palette.text,
-              bg_alpha = 0.2,
-              fg_alpha = 0.75,
+              fg = palette.base,
+              bg_alpha = 0.3,
+              fg_alpha = 0.7,
             },
             groups = {
               BufferlineActive = { fg = palette.sky, bg = palette.surface0, bold = true },
@@ -119,6 +119,8 @@ return {
 
   {
     "folke/tokyonight.nvim",
+    lazy = false,
+    priority = 1000,
     opts = {
       style = "storm",
       styles = {
@@ -155,7 +157,8 @@ return {
               base = plt.blue,
               bg = plt.bg,
               fg = plt.bg,
-              fg_alpha = 0.8,
+              bg_alpha = 0.2,
+              fg_alpha = 0.5,
             },
             groups = {
               -- cursors

@@ -82,6 +82,25 @@ return {
         ["q"] = { "<nop>" },
         ["Q"] = { "q", desc = "record macro" },
         ["<C-Q>"] = { "Q", desc = "replay macro" },
+
+        -- exapand / shrink windows
+        ["<A-Left>"] = {
+          function() require("smart-splits").resize_left() end,
+          desc = "resize window left",
+        },
+
+        ["<A-Right>"] = {
+          function() require("smart-splits").resize_right() end,
+          desc = "resize window right",
+        },
+        ["<A-Up>"] = {
+          function() require("smart-splits").resize_up() end,
+          desc = "resize window up",
+        },
+        ["<A-Down>"] = {
+          function() require("smart-splits").resize_down() end,
+          desc = "resize window down",
+        },
       },
       v = {
         -- indent

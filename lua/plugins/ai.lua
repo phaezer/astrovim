@@ -134,7 +134,16 @@ return {
     dependencies = {
       "nvim-lua/plenary.nvim",
       "nvim-treesitter/nvim-treesitter",
+      "OXY2DEV/markview.nvim",
+      "ravitemer/mcphub.nvim",
     },
+    -- force markview to attach to codecompanion buffers
+    init = function()
+      vim.api.nvim_create_autocmd("FileType", {
+        pattern = "codecompanion",
+        callback = function() vim.cmd [[Markview attach]] end,
+      })
+    end,
     opts = {
       interactions = {
         inline = {
@@ -142,12 +151,23 @@ return {
             name = "codestral",
             model = "codestral-latest",
           },
-          chat = {
-            adapter = "anthropic",
-          },
-          cmd = {
-            adapter = "codestral",
-            model = "codestral-latest",
+        },
+        chat = {
+          adapter = "anthropic",
+        },
+        cmd = {
+          adapter = "codestral",
+          model = "codestral-latest",
+        },
+        cli = {
+          agent = "claude_code",
+          agents = {
+            claude_code = {
+              cmd = "claude",
+              args = {},
+              description = "Claude Code CLI",
+              provider = "terminal",
+            },
           },
         },
       },
@@ -192,16 +212,14 @@ return {
             })
           end,
         },
-        cli = {
-          agent = "claude_code",
-          -- TODO: add additional cli agents
-          agents = {
-            claude_code = {
-              cmd = "claude",
-              args = {},
-              description = "Claude Code CLI",
-              provider = "terminal",
-            },
+      },
+      extensions = {
+        mcphub = {
+          callback = "mcphub.extensions.codecompanion",
+          opts = {
+            make_vars = true,
+            make_slash_commands = true,
+            show_result_in_chat = true,
           },
         },
       },
@@ -268,10 +286,20 @@ return {
           opts.mappings.v[prefix] = { desc = require("astroui").get_icon("CodeCompanion", 1, true) .. "CodeCompanion" }
           opts.mappings.n[prefix .. "c"] = { "<cmd>CodeCompanionChat Toggle<cr>", desc = "Toggle chat" }
           opts.mappings.v[prefix .. "c"] = { "<cmd>CodeCompanionChat Toggle<cr>", desc = "Toggle chat" }
+          opts.mappings.n[prefix .. "l"] = { "<cmd>CodeCompanionCLI<cr>", desc = "Toggle chat" }
+          opts.mappings.v[prefix .. "l"] = {
+            function() return require("codecompanion").cli("#{this}", { focus = true }) end,
+            desc = "Add selection to CLI",
+          }
+          opts.mappings.v[prefix .. "L"] = {
+            function() return require("codecompanion").cli("#{this}", { focus = false }) end,
+            desc = "Add selection to CLI (don't focus)",
+          }
           opts.mappings.n[prefix .. "p"] = { "<cmd>CodeCompanionActions<cr>", desc = "Open action palette" }
           opts.mappings.v[prefix .. "p"] = { "<cmd>CodeCompanionActions<cr>", desc = "Open action palette" }
           opts.mappings.n[prefix .. "q"] = { "<cmd>CodeCompanion<cr>", desc = "Open inline assistant" }
           opts.mappings.v[prefix .. "q"] = { "<cmd>CodeCompanion<cr>", desc = "Open inline assistant" }
+          opts.mappings.n[prefix .. "b"] = { "<cmd>CodeCompanion<cr>", desc = "Open inline assistant" }
           opts.mappings.v[prefix .. "a"] = { "<cmd>CodeCompanionChat Add<cr>", desc = "Add selection to chat" }
         end,
       },

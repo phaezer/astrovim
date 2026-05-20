@@ -17,3 +17,6 @@ end, { force = true, all = false })
 
 -- globally disable code lens in favor of lensline
 vim.lsp.codelens.enable(false)
+
+-- allow hidden buffers
+vim.opt.hidden = true

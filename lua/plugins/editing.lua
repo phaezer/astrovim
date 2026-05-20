@@ -123,7 +123,7 @@ return {
     },
     keys = {
       {
-        "<leader>Y",
+        "<leader>y",
         function()
           ---@diagnostic disable-next-line: undefined-global
           Snacks.picker.yanky()

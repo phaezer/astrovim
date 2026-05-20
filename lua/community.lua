@@ -45,6 +45,9 @@ return {
   { import = "astrocommunity.git.diffview-nvim" },
   { import = "astrocommunity.git.gitgraph-nvim" },
   { import = "astrocommunity.git.gist-nvim" },
+  -- diagnostics
+  { import = "astrocommunity.diagnostics.lsp_lines-nvim" },
+  { import = "astrocommunity.diagnostics.trouble-nvim" },
   -- snippets
   { import = "astrocommunity.snippet.nvim-snippets" },
   -- bars-and-lines
@@ -62,8 +65,6 @@ return {
   { import = "astrocommunity.file-explorer.yazi-nvim" },
   -- ai
   { import = "astrocommunity.ai.copilotchat-nvim" },
-  { import = "astrocommunity.ai.codecompanion-nvim" },
-  { import = "astrocommunity.ai.sidekick-nvim" },
   -- docker
   { import = "astrocommunity.docker.lazydocker" },
   -- themes
@@ -72,6 +73,7 @@ return {
   { import = "astrocommunity.colorscheme.tokyonight-nvim" },
   -- recipes
   { import = "astrocommunity.recipes.vscode-icons" },
+  { import = "astrocommunity.recipes.diagnostic-virtual-lines-current-line" },
   -- { import = "astrocommunity.recipes.heirline-nvchad-statusline" },
   { import = "astrocommunity.recipes.heirline-vscode-winbar" },
   -- text / latex / markdown

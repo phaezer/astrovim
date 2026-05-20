@@ -86,22 +86,52 @@ return {
         -- exapand / shrink windows
         ["<A-Left>"] = {
           function() require("smart-splits").resize_left() end,
-          desc = "resize window left",
+          desc = "Resize window left",
         },
 
         ["<A-Right>"] = {
           function() require("smart-splits").resize_right() end,
-          desc = "resize window right",
+          desc = "Resize window right",
         },
         ["<A-Up>"] = {
           function() require("smart-splits").resize_up() end,
-          desc = "resize window up",
+          desc = "Resize window up",
         },
         ["<A-Down>"] = {
           function() require("smart-splits").resize_down() end,
-          desc = "resize window down",
+          desc = "Resize window down",
         },
+
+        -- clear highlights
+        ["<esc><esc>"] = { "<cmd>noh<cr>", desc = "Clear highlights" },
+
+        -- cursor lines / columns
+        ["<Leader>u-"] = {
+          function()
+            ---@diagnostic disable-next-line: undefined-field
+            if vim.opt.cursorline._value == true then
+              vim.opt.cursorline = false
+            else
+              vim.opt.cursorline = true
+            end
+          end,
+          desc = "Toggle cursorline",
+        },
+        ["<Leader>u:"] = {
+          function()
+            ---@diagnostic disable-next-line: undefined-field
+            if vim.opt.cursorcolumn._value == true then
+              vim.opt.cursorcolumn = false
+            else
+              vim.opt.cursorcolumn = true
+            end
+          end,
+          desc = "Toggle cursorcolumn",
+        },
+        -- lensline
+        ["<Leader>ue"] = { desc = "Lensline" },
       },
+
       v = {
         -- indent
         ["<"] = { "<gv", desc = "indent left" },

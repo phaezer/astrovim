@@ -276,16 +276,7 @@ return {
         end,
       },
       {
-        "MeanderingProgrammer/render-markdown.nvim",
-        optional = true,
-        opts = function(_, opts)
-          if not opts.file_types then opts.file_types = { "markdown" } end
-          opts.file_types = require("astrocore").list_insert_unique(opts.file_types, { "codecompanion" })
-        end,
-      },
-      {
         "OXY2DEV/markview.nvim",
-        optional = true,
         opts = function(_, opts)
           if not opts.preview then opts.preview = {} end
           if not opts.preview.filetypes then opts.preview.filetypes = { "markdown", "quarto", "rmd" } end

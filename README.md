@@ -1,34 +1,52 @@
-# AstroNvim Template
+# nvim
 
-**NOTE:** This is for AstroNvim v6+
+Personal Neovim configuration built on [AstroNvim v6](https://astronvim.com/), managed with [lazy.nvim](https://github.com/folke/lazy.nvim).
 
-A template for getting started with [AstroNvim](https://github.com/AstroNvim/AstroNvim)
+## Layout
 
-## 🛠️ Installation
-
-#### Make a backup of your current nvim and shared folder
-
-```shell
-mv ~/.config/nvim ~/.config/nvim.bak
-mv ~/.local/share/nvim ~/.local/share/nvim.bak
-mv ~/.local/state/nvim ~/.local/state/nvim.bak
-mv ~/.cache/nvim ~/.cache/nvim.bak
+```
+init.lua              # bootstraps lazy.nvim and loads the modules below
+lua/
+  lazy_setup.lua      # lazy.nvim entry — imports AstroNvim, community, plugins
+  community.lua       # AstroCommunity pack selection (languages, tools, themes)
+  autocommands.lua    # custom autocommands
+  neovide.lua         # Neovide GUI settings
+  polish.lua          # final tweaks (colorscheme, terminal maps, codelens off)
+  plugins/            # individual plugin specs and AstroNvim overrides
+  colors/             # custom highlight overrides
+  lib/                # helpers (hsluv)
+  schemas/            # JSON schema helpers
+after/                # ftplugin / ftdetect / lsp / queries overrides
+snippets/             # custom snippets (LuaSnip)
 ```
 
-#### Create a new user repository from this template
+`lua/plugins/_astrocore.lua`, `_astrolsp.lua`, `_astroui.lua` hold the AstroNvim core/LSP/UI overrides (keymaps, options, icons). Everything else under `lua/plugins/` is a topical plugin group: `ai.lua`, `git.lua`, `lsp.lua`, `treesitter.lua`, `themes.lua`, `lensline.lua`, etc.
 
-Press the "Use this template" button above to create a new repository to store your user configuration.
+## Notable choices
 
-You can also just clone this repository directly if you do not want to track your user configuration in GitHub.
+- **Leader**: `<Space>`, localleader `,`
+- **Default colorscheme**: `catppuccin-macchiato` (override with `NVIM_THEME` env var)
+- **AI**: `sidekick.nvim` (NES + CLI bridge under `<Leader>A`) and `codecompanion.nvim` (chat/inline under `<Leader>a`) with Anthropic, Codestral, Claude Code, and Gemini CLI adapters
+- **Code lens**: native LSP code lens disabled in favor of [lensline.nvim](https://github.com/oribarilan/lensline.nvim) (`<Leader>ue…` to toggle profiles)
+- **Window resize**: `<A-Arrow>` via `smart-splits`
+- **Move lines**: `<A-j>` / `<A-k>` in normal & visual
+- **Macros**: `q` is disabled; record with `Q`, replay with `<C-Q>`
+- **Clear search highlight**: `<Esc><Esc>`
 
-#### Clone the repository
+## Install
 
-```shell
-git clone https://github.com/<your_user>/<your_repository> ~/.config/nvim
+```sh
+git clone <this-repo> ~/.config/nvim
+nvim                          # lazy.nvim bootstraps on first launch
 ```
 
-#### Start Neovim
+Optional environment:
 
-```shell
-nvim
-```
+- `NVIM_THEME` — override the startup colorscheme
+- `CODESTRAL_API_KEY`, `GEMINI_API_KEY`, plus Copilot/Anthropic auth for the AI plugins
+
+## Tooling
+
+- `stylua` (`.stylua.toml`), `selene` (`selene.toml`), `cspell` (`cspell.json`) for formatting/linting/spell-check
+- `.neoconf.json` for project-local Neovim settings
+- `lazy-lock.json` pins plugin versions — commit changes after `:Lazy update`

@@ -2,11 +2,7 @@
 return {
   {
     "obsidian-nvim/obsidian.nvim",
-    -- the obsidian vault in this default config  ~/obsidian-vault
-    -- If you want to use the home shortcut '~' here you need to call 'vim.fn.expand':
-    -- event = { "bufreadpre " .. vim.fn.expand "~" .. "/my-vault/**.md" },
     event = { "BufReadPre  */obsidian/*.md" },
-
     dependencies = {
       "nvim-lua/plenary.nvim",
       { "hrsh7th/nvim-cmp", optional = true },
@@ -33,6 +29,7 @@ return {
     opts = function(_, opts)
       local astrocore = require "astrocore"
       return astrocore.extend_tbl(opts, {
+        legacy_commands = false,
         workspaces = {
           {
             path = vim.env.HOME .. "/obsidian/notes",
@@ -61,24 +58,57 @@ return {
           nvim_cmp = astrocore.is_available "nvim-cmp",
           blink = astrocore.is_available "blink",
         },
-
-        note_frontmatter_func = function(note)
-          -- This is equivalent to the default frontmatter function.
-          local out = { id = note.id, aliases = note.aliases, tags = note.tags }
-          -- `note.metadata` contains any manually added fields in the frontmatter.
-          -- So here we just make sure those fields are kept in the frontmatter.
-          if note.metadata ~= nil and not vim.tbl_isempty(note.metadata) then
-            for k, v in pairs(note.metadata) do
-              out[k] = v
-            end
-          end
-          return out
-        end,
-
-        -- Optional, by default when you use `:ObsidianFollowLink` on a link to an external
-        -- URL it will be ignored but you can customize this behavior here.
-        follow_url_func = vim.ui.open,
+        frontmatter = {
+          enabled = true,
+          func = require("obsidian.builtin").frontmatter,
+          sort = { "id", "aliases", "tags" },
+        },
       })
     end,
+  },
+
+  -- TODO: set keymaps for writing tools?
+  -- NOTE: zen mode for distraction free writing
+  {
+    "folke/zen-mode.nvim",
+    opts = {
+      plugins = {
+        twilight = { enabled = false },
+      },
+    },
+    keys = {
+      { "<C-Z>", "<Cmd>ZenMode<CR>", desc = "Enter Zen Mode" },
+    },
+  },
+
+  -- NOTE: definitions and synonyms using datamuse provider
+  {
+    "Praczet/words-the-def.nvim",
+    dependencies = { "nvim-lua/plenary.nvim" },
+    opts = {},
+  },
+
+  -- NOTE: used for setting hard or soft wraps
+  -- SEE: https://github.com/preservim/vim-pencil
+  {
+    "preservim/vim-pencil",
+    cmd = { "Pencil", "PencilOff", "TogglePencil", "PencilToggle", "NoPencil" },
+    ft = { "markdown", "text", "tex" },
+  },
+
+  -- NOTE: used for curly quotes and other typographical niceties
+  -- SEE: https://github.com/preservim/vim-textobj-quote
+  {
+    "preservim/vim-textobj-quote",
+    ft = { "markdown", "text", "tex" },
+  },
+
+  -- NOTE: wrapper for vale.io
+  {
+    "marcelofern/vale.nvim",
+    -- path to your vale-specific configuration.
+    opts = {
+      vale_config_path = "$HOME/.config/vale/vale.ini",
+    },
   },
 }

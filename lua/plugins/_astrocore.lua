@@ -130,10 +130,12 @@ return {
         },
         -- lensline
         ["<Leader>ue"] = { desc = "Lensline" },
+        -- Yazi
+        ["<Leader>Y"] = { desc = "Yazi" },
       },
 
       v = {
-        -- indent
+        -- indent but keep selection
         ["<"] = { "<gv", desc = "indent left" },
         [">"] = { ">gv", desc = "indent right" },
 

@@ -11,7 +11,8 @@ g.neovide_padding_left = 2
 g.neovide_window_blurred = false
 
 -- rendering
-g.neovide_underline_stroke_scale = 0.8
+g.neovide_underline_stroke_scale = 1
+g.neovide_srgb = true
 
 -- floating windows
 -- g.neovide_floating_blur_amount_x = 3.0
@@ -33,3 +34,27 @@ g.neovide_cursor_vfx_mode = "pixiedust"
 g.neovide_cursor_vfx_particle_lifetime = 0.75
 g.neovide_cursor_vfx_particle_highlight_lifetime = 0.3
 g.neovide_cursor_vfx_particle_density = 1.0
+
+-- terminal tweaks
+vim.opt.termguicolors = true
+-- catppuccin palette
+g.terminal_color_0 = "#45475a"
+g.terminal_color_1 = "#f38ba8"
+g.terminal_color_2 = "#a6e3a1"
+g.terminal_color_3 = "#f9e2af"
+g.terminal_color_4 = "#89b4fa"
+g.terminal_color_5 = "#f5c2e7"
+g.terminal_color_6 = "#94e2d5"
+g.terminal_color_7 = "#bac2de"
+g.terminal_color_8 = "#585b70"
+g.terminal_color_9 = "#f38ba8"
+g.terminal_color_10 = "#a6e3a1"
+g.terminal_color_11 = "#f9e2af"
+g.terminal_color_12 = "#89b4fa"
+g.terminal_color_13 = "#f5c2e7"
+g.terminal_color_14 = "#94e2d5"
+g.terminal_color_15 = "#a6adc8"
+
+-- neovide cmd+v = paste, cmd+c = copy
+vim.api.nvim_set_keymap("n", "<D-v>", "+p", { noremap = true, silent = true })
+vim.api.nvim_set_keymap("n", "<D-c>", "+y", { noremap = true, silent = true })

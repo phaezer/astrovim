@@ -154,6 +154,9 @@ return {
         ["<A-k>"] = { "<Up>" },
         ["<A-l>"] = { "<Left>" },
       },
+      t = {
+        ["<esc><esc>"] = { "<C-\\><C-n>", desc = "Exit terminal mode" },
+      }
     },
   },
 }

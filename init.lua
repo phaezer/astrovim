@@ -26,4 +26,5 @@ end
 require "lazy_setup"
 require "neovide"
 require "autocommands"
+require "usercommands"
 require "polish"

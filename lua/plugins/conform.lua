@@ -8,8 +8,8 @@ return {
       -- You can customize some of the format options for the filetype (:help conform.format)
       rust = { "rustfmt", lsp_format = "fallback" },
       python = { "ruff_format", "ruff_organize_imports", "ruff_fix" },
+      -- TODO: replace with biome
       javascript = { "prettierd", "prettier", stop_after_first = true },
-      mojo = { "mojo_format" },
       typescript = { "prettierd", "prettier", stop_after_first = true },
       typescriptreact = { "prettierd", "prettier", stop_after_first = true },
       javascriptreact = { "prettierd", "prettier", stop_after_first = true },

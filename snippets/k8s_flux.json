@@ -1,6 +1,11 @@
 {
   "Kubernetes Flux GitRepository": {
-    "prefix": ["kgitrepo", "k-gitrepo", "kgitrepository", "k-gitrepository"],
+    "prefix": [
+      "kgitrepo",
+      "k-gitrepo",
+      "kgitrepository",
+      "k-gitrepository"
+    ],
     "description": "Kubernetes Flux GitRepository",
     "body": [
       "---",
@@ -18,9 +23,13 @@
       "    name: ${6:flux-system}$0"
     ]
   },
-
   "Kubernetes Flux OCIRepository": {
-    "prefix": ["kocirepo", "k-ocirepo", "kocirepository", "k-ocirepository"],
+    "prefix": [
+      "kocirepo",
+      "k-ocirepo",
+      "kocirepository",
+      "k-ocirepository"
+    ],
     "description": "Kubernetes Flux OCIRepository",
     "body": [
       "---",
@@ -40,9 +49,13 @@
       "    operation: ${8|copy,extract|}"
     ]
   },
-
   "Kubernetes Flux HelmRelease": {
-    "prefix": ["khr", "k-hr", "khelmrelease", "k-helmrelease"],
+    "prefix": [
+      "khr",
+      "k-hr",
+      "khelmrelease",
+      "k-helmrelease"
+    ],
     "description": "Kubernetes Flux HelmRelease",
     "body": [
       "---",
@@ -66,9 +79,11 @@
       "    $0"
     ]
   },
-
   "Kubernetes Flux Kustomization": {
-    "prefix": ["kfluxtomization", "k-fluxtomization"],
+    "prefix": [
+      "kfluxtomization",
+      "k-fluxtomization"
+    ],
     "description": "Kubernetes Flux Kustomization",
     "body": [
       "---",
@@ -88,9 +103,11 @@
       "  $0"
     ]
   },
-
   "Kubernetes Flux Alert": {
-    "prefix": ["kalert", "k-alert"],
+    "prefix": [
+      "kalert",
+      "k-alert"
+    ],
     "description": "Kubernetes Flux Alert",
     "body": [
       "---",
@@ -107,9 +124,11 @@
       "      name: ${4:\"*\"}$0"
     ]
   },
-
   "Kubernetes Flux Receiver": {
-    "prefix": ["kreceiver", "k-receiver"],
+    "prefix": [
+      "kreceiver",
+      "k-receiver"
+    ],
     "description": "Kubernetes Flux Receiver",
     "body": [
       "---",
@@ -128,9 +147,11 @@
       "      name: ${6:flux-system}$0"
     ]
   },
-
   "Kubernetes Flux Provider": {
-    "prefix": ["kprovider", "k-provider"],
+    "prefix": [
+      "kprovider",
+      "k-provider"
+    ],
     "description": "Kubernetes Flux Provider",
     "body": [
       "---",

@@ -17,6 +17,7 @@ return {
       jsonc = { "prettierd", "prettier", stop_after_first = true },
       zig = { "zigfmt" },
       terraform = { "tofu_fmt" },
+      tf = { "tofu_fmt" },
       tofu = { "tofu_fmt" },
       yaml = { "yamlfmt" },
       markdown = { "markdownlint" },

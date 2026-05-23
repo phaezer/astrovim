@@ -1,5 +1,6 @@
 ---@type LazySpec
 return {
+  -- NOTE: adds support for obisdian vaults, markdown links, and more
   {
     "obsidian-nvim/obsidian.nvim",
     event = { "BufReadPre  */obsidian/*.md" },
@@ -31,12 +32,8 @@ return {
       return astrocore.extend_tbl(opts, {
         legacy_commands = false,
         workspaces = {
-          {
-            path = vim.env.HOME .. "/obsidian/notes",
-          },
-          {
-            path = vim.env.HOME .. "/obsidian/writing",
-          },
+          { path = vim.env.HOME .. "/obsidian/notes" },
+          { path = vim.env.HOME .. "/obsidian/writing" },
         },
         open = {
           use_advanced_uri = true,
@@ -94,13 +91,21 @@ return {
     "preservim/vim-pencil",
     cmd = { "Pencil", "PencilOff", "TogglePencil", "PencilToggle", "NoPencil" },
     ft = { "markdown", "text", "tex" },
+    init = function()
+      -- set the hard / soft wrap length
+      vim.g["pencil#textwidth"] = 80
+    end,
   },
 
   -- NOTE: used for curly quotes and other typographical niceties
   -- SEE: https://github.com/preservim/vim-textobj-quote
   {
     "preservim/vim-textobj-quote",
+    cmd = { "Educate", "ToggleEducate", "NoEducate" },
     ft = { "markdown", "text", "tex" },
+    keys = {
+      { "<Leader>je", "<Cmd>ToggleEducate<cr>", desc = "Toggle Educate" },
+    },
   },
 
   -- NOTE: wrapper for vale.io
@@ -109,6 +114,49 @@ return {
     -- path to your vale-specific configuration.
     opts = {
       vale_config_path = "$HOME/.config/vale/vale.ini",
+    },
+    keys = {
+      { "<Leader>jv", "<Cmd>Vale<cr>", desc = "Run Vale" },
+    },
+  },
+
+  -- NOTE: support for ascii diagram drawing
+  {
+    "jbyuki/venn.nvim",
+    ft = { "markdown", "text", "tex" },
+    specs = {
+      {
+        "AstroNvim/astrocore",
+        opts = function(_, opts)
+          -- SEE: https://github.com/jbyuki/venn.nvim#using-toggle-command
+          local function toggle_venn()
+            local venn_enabled = vim.inspect(vim.b.venn_enabled)
+            if venn_enabled == "nil" then
+              vim.b.venn_enabled = true
+              vim.cmd [[setlocal ve=all]]
+              -- draw a line on HJKL keystokes
+              vim.api.nvim_buf_set_keymap(0, "n", "J", "<C-v>j:VBox<CR>", { noremap = true })
+              vim.api.nvim_buf_set_keymap(0, "n", "K", "<C-v>k:VBox<CR>", { noremap = true })
+              vim.api.nvim_buf_set_keymap(0, "n", "L", "<C-v>l:VBox<CR>", { noremap = true })
+              vim.api.nvim_buf_set_keymap(0, "n", "H", "<C-v>h:VBox<CR>", { noremap = true })
+              -- draw a box by pressing "f" with visual selection
+              vim.api.nvim_buf_set_keymap(0, "v", "f", ":VBox<CR>", { noremap = true })
+            else
+              vim.cmd [[setlocal ve=]]
+              vim.api.nvim_buf_del_keymap(0, "n", "J")
+              vim.api.nvim_buf_del_keymap(0, "n", "K")
+              vim.api.nvim_buf_del_keymap(0, "n", "L")
+              vim.api.nvim_buf_del_keymap(0, "n", "H")
+              vim.api.nvim_buf_del_keymap(0, "v", "f")
+              vim.b.venn_enabled = nil
+            end
+          end
+
+          if not opts.mappings then opts.mappings = {} end
+          local prefix = "<Leader>j"
+          opts.mappings.n[prefix .. "v"] = { toggle_venn(), desc = "Toggle Venn" }
+        end,
+      },
     },
   },
 }

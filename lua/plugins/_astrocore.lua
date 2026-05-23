@@ -132,6 +132,10 @@ return {
         ["<Leader>ue"] = { desc = "Lensline" },
         -- Yazi
         ["<Leader>Y"] = { desc = "Yazi" },
+        -- writing tools
+        ["<Leader>j"] = { desc = "Writing Tools" },
+        -- platform ops (kubernetes, docker, etc)
+        ["<Leader>k"] = { desc = "Platform Tools" },
       },
 
       v = {

@@ -252,7 +252,81 @@ return {
       },
     },
   },
+  -- NOTE: adds visible marks to the gutter
+  {
+    "dimtion/guttermarks.nvim",
+    event = "VeryLazy",
+    init = function()
+      vim.keymap.set("n", "dm", function()
+        local buf = vim.api.nvim_get_current_buf()
+        local line = vim.api.nvim_win_get_cursor(0)[1]
+        for _, m in ipairs(vim.fn.getmarklist(buf)) do
+          if m.pos[2] == line and m.mark:match "^'[a-z]" then vim.api.nvim_buf_del_mark(buf, m.mark:sub(2)) end
+        end
+        for _, m in ipairs(vim.fn.getmarklist()) do
+          if m.pos[1] == buf and m.pos[2] == line and m.mark:match "^'[A-Z]" then
+            vim.api.nvim_del_mark(m.mark:sub(2))
+          end
+        end
+        require("guttermarks").refresh()
+      end, { desc = "delete marks on this line" })
+    end,
+  },
 
+  -- NOTE: better breadcrumbs than heirline
+  {
+    "Bekaboo/dropbar.nvim",
+    event = "UIEnter",
+    opts = {
+      icons = {
+        ui = {
+          bar = {
+            separator = "  ",
+            extends = "󰇘",
+          },
+          menu = {
+            separator = " ",
+            indicator = " ",
+          },
+        },
+      },
+    },
+    specs = {
+      {
+        "rebelot/heirline.nvim",
+        optional = true,
+        opts = function(_, opts) opts.winbar = nil end,
+      },
+      {
+        "catppuccin",
+        optional = true,
+        opts = { integrations = { dropbar = { enabled = true } } },
+      },
+      {
+        "AstroNvim/astrocore",
+        opts = {
+          mappings = {
+            n = {
+              ["<Leader>;"] = {
+                function() require("dropbar.api").pick() end,
+                desc = "Dropbar pick",
+              },
+              ["[;"] = {
+                function() require("dropbar.api").goto_context_start() end,
+                desc = "Go to start of current context",
+              },
+              ["];"] = {
+                function() require("dropbar.api").select_next_context() end,
+                desc = "Go to next context",
+              },
+            },
+          },
+        },
+      },
+    },
+  },
+
+  -- NOTE: customized heirline config
   {
     "rebelot/heirline.nvim",
     opts = function(_, opts)

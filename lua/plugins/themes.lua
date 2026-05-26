@@ -8,7 +8,7 @@ return {
     opts = {
       flavour = "frappe",
       styles = { -- Handles the styles of general hi groups (see `:h highlight-args`):
-        -- comments = {}, -- Change the style of comments
+        comments = {},
         conditionals = { "italic" },
         -- loops = {},
         functions = { "bold" },
@@ -16,7 +16,7 @@ return {
         -- strings = {},
         -- variables = {},
         -- numbers = {},
-        -- booleans = {},
+        -- booleans = { "bold" },
         -- properties = {},
         types = { "bold" },
         -- operators = {},

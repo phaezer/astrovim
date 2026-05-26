@@ -14,4 +14,5 @@ vim.lsp.codelens.enable(false)
 -- allow hidden buffers
 vim.opt.hidden = true
 
-
+-- set linebreak character
+vim.opt.showbreak = "↪ "

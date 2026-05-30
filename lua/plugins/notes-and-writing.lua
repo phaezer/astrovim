@@ -1,12 +1,25 @@
 ---@type LazySpec
 return {
-  -- NOTE: adds support for obisdian vaults, markdown links, and more
+  -- NOTE: adds support for obsidian vaults, markdown links, and more
   {
     "obsidian-nvim/obsidian.nvim",
     event = { "BufReadPre  */obsidian/*.md" },
     dependencies = {
       "nvim-lua/plenary.nvim",
       { "hrsh7th/nvim-cmp", optional = true },
+      -- NOTE: allows drag and drop / copy and pasting images
+      {
+        "hakonharnes/img-clip.nvim",
+        event = "VeryLazy",
+        opts = {
+          default = {
+            dir_path = "assets",
+            -- Use Obsidian-style links: ![[image.png]] instead of ![](image.png)
+            use_absolute_path = false,
+            relative_to_current_file = true,
+          },
+        },
+      },
       {
         "AstroNvim/astrocore",
         opts = {
@@ -33,8 +46,10 @@ return {
         legacy_commands = false,
         workspaces = {
           { path = vim.env.HOME .. "/obsidian/notes" },
+          { path = vim.env.HOME .. "/obsidian/vault" },
           { path = vim.env.HOME .. "/obsidian/writing" },
         },
+        attachments = { folder = "assets" },
         open = {
           use_advanced_uri = true,
         },
@@ -64,17 +79,24 @@ return {
     end,
   },
 
-  -- TODO: set keymaps for writing tools?
   -- NOTE: zen mode for distraction free writing
   {
     "folke/zen-mode.nvim",
+    dependencies = {
+      {
+        "AstroNvim/astrocore",
+        opts = {
+          mappings = {
+            n = { ["<leader>Z"] = { "<cmd>ZenMode<cr>", desc = "Zen Mode" } },
+          },
+        },
+      },
+    },
+    cmd = { "ZenMode" },
     opts = {
       plugins = {
         twilight = { enabled = false },
       },
-    },
-    keys = {
-      { "<C-Z>", "<Cmd>ZenMode<CR>", desc = "Enter Zen Mode" },
     },
   },
 
@@ -89,8 +111,17 @@ return {
   -- SEE: https://github.com/preservim/vim-pencil
   {
     "preservim/vim-pencil",
+    dependencies = {
+      {
+        "AstroNvim/astrocore",
+        opts = {
+          mappings = {
+            n = { ["<leader>jp"] = { "<cmd>TogglePencil<cr>", desc = "Toggle Pencil" } },
+          },
+        },
+      },
+    },
     cmd = { "Pencil", "PencilOff", "TogglePencil", "PencilToggle", "NoPencil" },
-    ft = { "markdown", "text", "tex" },
     init = function()
       -- set the hard / soft wrap length
       vim.g["pencil#textwidth"] = 80
@@ -98,25 +129,38 @@ return {
   },
 
   -- NOTE: used for curly quotes and other typographical niceties
-  -- SEE: https://github.com/preservim/vim-textobj-quote
   {
     "preservim/vim-textobj-quote",
+    dependencies = {
+      {
+        "AstroNvim/astrocore",
+        opts = {
+          mappings = {
+            n = { ["<leader>je"] = { "<cmd>ToggleEducate<cr>", desc = "Toggle Educate" } },
+          },
+        },
+      },
+    },
     cmd = { "Educate", "ToggleEducate", "NoEducate" },
     ft = { "markdown", "text", "tex" },
-    keys = {
-      { "<Leader>je", "<Cmd>ToggleEducate<cr>", desc = "Toggle Educate" },
-    },
   },
 
   -- NOTE: wrapper for vale.io
   {
     "marcelofern/vale.nvim",
-    -- path to your vale-specific configuration.
+    dependencies = {
+      {
+        "AstroNvim/astrocore",
+        opts = {
+          mappings = {
+            n = { ["<leader>jv"] = { "<cmd>Vale<cr>", desc = "Run Vale" } },
+          },
+        },
+      },
+    },
+    cmd = { "Vale" },
     opts = {
       vale_config_path = "$HOME/.config/vale/vale.ini",
-    },
-    keys = {
-      { "<Leader>jv", "<Cmd>Vale<cr>", desc = "Run Vale" },
     },
   },
 

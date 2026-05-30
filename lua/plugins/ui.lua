@@ -183,10 +183,10 @@ return {
           options = { opt = { mousemoveevent = true } },
           mappings = {
             n = {
-              K = { function() require("hover").hover() end, desc = "Hover cursor" },
-              gK = { function() require("hover").hover_select() end, desc = "Hover selection" },
-              ["]h"] = { function() require("hover").hover_switch "next" end, desc = "Next hover source" },
-              ["[h"] = { function() require("hover").hover_switch "previous" end, desc = "Previous hover source" },
+              K = { function() require("hover").open() end, desc = "Hover cursor" },
+              gK = { function() require("hover").select() end, desc = "Hover selection" },
+              ["]h"] = { function() require("hover").switch "next" end, desc = "Next hover source" },
+              ["[h"] = { function() require("hover").switch "previous" end, desc = "Previous hover source" },
             },
           },
         },

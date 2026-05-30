@@ -19,7 +19,8 @@ return {
     indent = {
       enabled = true,
       indent = {
-        char = "│",
+        -- char = "│",
+        char = "▏",
         only_scope = false,
         only_current = false,
         hl = hl.rainbow.names.indent,
@@ -27,8 +28,8 @@ return {
       scope = {
         enabled = true, -- enable highlighting the current scope
         priority = 200,
-        -- char = '▏',
-        char = "│",
+        char = "▏",
+        -- char = "│",
         underline = false, -- underline the start of the scope
         only_current = false, -- only show scope in the current window
         hl = hl.rainbow.names.delimiters,

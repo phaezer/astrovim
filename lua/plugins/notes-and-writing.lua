@@ -1,6 +1,6 @@
 ---@type LazySpec
 return {
-  -- NOTE: adds support for obsidian vaults, markdown links, and more
+  -- NOTE: adds support for Obsidian vaults, Markdown links, and more
   {
     "obsidian-nvim/obsidian.nvim",
     event = { "BufReadPre  */obsidian/*.md" },
@@ -107,42 +107,23 @@ return {
     opts = {},
   },
 
-  -- NOTE: used for setting hard or soft wraps
-  -- SEE: https://github.com/preservim/vim-pencil
-  {
-    "preservim/vim-pencil",
-    dependencies = {
-      {
-        "AstroNvim/astrocore",
-        opts = {
-          mappings = {
-            n = { ["<leader>jp"] = { "<cmd>TogglePencil<cr>", desc = "Toggle Pencil" } },
-          },
-        },
-      },
-    },
-    cmd = { "Pencil", "PencilOff", "TogglePencil", "PencilToggle", "NoPencil" },
-    init = function()
-      -- set the hard / soft wrap length
-      vim.g["pencil#textwidth"] = 80
-    end,
-  },
-
   -- NOTE: used for curly quotes and other typographical niceties
   {
     "preservim/vim-textobj-quote",
+    lazy = false,
     dependencies = {
       {
         "AstroNvim/astrocore",
         opts = {
           mappings = {
-            n = { ["<leader>je"] = { "<cmd>ToggleEducate<cr>", desc = "Toggle Educate" } },
+            n = {
+              ["<leader>je"] = { "<cmd>Educate<cr>", desc = "Enable Educate" },
+              ["<leader>jE"] = { "<cmd>NoEducate<cr>", desc = "Disable Educate" },
+            },
           },
         },
       },
     },
-    cmd = { "Educate", "ToggleEducate", "NoEducate" },
-    ft = { "markdown", "text", "tex" },
   },
 
   -- NOTE: wrapper for vale.io
@@ -164,42 +145,73 @@ return {
     },
   },
 
-  -- NOTE: support for ascii diagram drawing
+  -- NOTE: adds wraps at a specific column
   {
-    "jbyuki/venn.nvim",
-    ft = { "markdown", "text", "tex" },
-    specs = {
+    "rickhowe/wrapwidth",
+    dependencies = {
       {
         "AstroNvim/astrocore",
-        opts = function(_, opts)
-          -- SEE: https://github.com/jbyuki/venn.nvim#using-toggle-command
-          local function toggle_venn()
-            local venn_enabled = vim.inspect(vim.b.venn_enabled)
-            if venn_enabled == "nil" then
-              vim.b.venn_enabled = true
-              vim.cmd [[setlocal ve=all]]
-              -- draw a line on HJKL keystokes
-              vim.api.nvim_buf_set_keymap(0, "n", "J", "<C-v>j:VBox<CR>", { noremap = true })
-              vim.api.nvim_buf_set_keymap(0, "n", "K", "<C-v>k:VBox<CR>", { noremap = true })
-              vim.api.nvim_buf_set_keymap(0, "n", "L", "<C-v>l:VBox<CR>", { noremap = true })
-              vim.api.nvim_buf_set_keymap(0, "n", "H", "<C-v>h:VBox<CR>", { noremap = true })
-              -- draw a box by pressing "f" with visual selection
-              vim.api.nvim_buf_set_keymap(0, "v", "f", ":VBox<CR>", { noremap = true })
-            else
-              vim.cmd [[setlocal ve=]]
-              vim.api.nvim_buf_del_keymap(0, "n", "J")
-              vim.api.nvim_buf_del_keymap(0, "n", "K")
-              vim.api.nvim_buf_del_keymap(0, "n", "L")
-              vim.api.nvim_buf_del_keymap(0, "n", "H")
-              vim.api.nvim_buf_del_keymap(0, "v", "f")
-              vim.b.venn_enabled = nil
-            end
-          end
+        opts = {
+          mappings = {
+            n = {
+              ["<leader>jw"] = {
+                function()
+                  vim.g.wrapwidth_enabled = not vim.g.wrapwidth_enabled
+                  if vim.g.wrapwidth_enabled then
+                    vim.cmd "Wrapwidth 75"
+                    vim.opt.wrap = true
+                    vim.notify("Writing specificoftwraps enabled", vim.log.levels.INFO)
+                  else
+                    vim.cmd "Wrapwidth -1"
+                    vim.opt.wrap = false
+                    vim.notify("Writing specificoftwraps disabled", vim.log.levels.INFO)
+                  end
+                end,
+                desc = "Toggle soft wraps for writing",
+              },
+            },
+          },
+        },
+      },
+    },
+  },
 
-          if not opts.mappings then opts.mappings = {} end
-          local prefix = "<Leader>j"
-          opts.mappings.n[prefix .. "v"] = { toggle_venn(), desc = "Toggle Venn" }
-        end,
+  -- NOTE: markdown previewer
+  -- this extends the plugin as installed from astrocommunity
+  {
+    "OXY2DEV/markview.nvim",
+    dependencies = {
+      {
+        "AstroNvim/astrocore",
+        opts = {
+          mappings = {
+            n = {
+              ["<leader>jm"] = { "<cmd>Markview toggle<cr>", desc = "Toggle Markview" },
+              ["<leader>jM"] = { "<cmd>Markview splitToggle<cr>", desc = "Toggle Markview split" },
+            },
+          },
+        },
+      },
+    },
+    opts = {
+      -- NOTE: disables previews when attaching to buffers, I'd rather manually activate
+      preview = {
+        enable = false,
+        enable_hybrid_mode = false,
+      },
+      markdown = {
+        list_items = {
+          shift_width = 2,
+          marker_minus = {
+            text = "",
+          },
+          marker_plus = {
+            text = "",
+          },
+          marker_star = {
+            text = "󰓎",
+          },
+        },
       },
     },
   },

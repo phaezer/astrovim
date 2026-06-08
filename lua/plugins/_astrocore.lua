@@ -128,6 +128,19 @@ return {
           end,
           desc = "Toggle cursorcolumn",
         },
+        -- showbreak toggle
+        ["<Leader>uB"] = {
+          function()
+            if vim.opt.showbreak._value == "" then
+              vim.opt.showbreak = "↪ "
+              vim.notify("Showbreak enabled", vim.log.levels.INFO)
+            else
+              vim.opt.showbreak = ""
+              vim.notify("Showbreak disabled", vim.log.levels.INFO)
+            end
+          end,
+          desc = "Toggle showbreak",
+        },
         -- lensline
         ["<Leader>ue"] = { desc = "Lensline" },
         -- Yazi
@@ -144,8 +157,6 @@ return {
         [">"] = { ">gv", desc = "indent right" },
 
         -- move lines
-        ["<A-j>"] = { ":m '>+1<CR>gv=gv", desc = "move selected line down" },
-        ["<A-k>"] = { "m '<-2<CR>gv=gv", desc = "move selected line up" },
       },
       i = {
         --use h,j,k,l to nav in insert mode

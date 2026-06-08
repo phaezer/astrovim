@@ -80,9 +80,12 @@ return {
   { import = "astrocommunity.pack.markdown" },
   { import = "astrocommunity.markdown-and-latex.markview-nvim" },
   { import = "astrocommunity.markdown-and-latex.vimtex" },
+  { import = "astrocommunity.note-taking.venn-nvim" },
   -- split and windows
   { import = "astrocommunity.split-and-window.windows-nvim" },
   -- media
   { import = "astrocommunity.media.img-clip-nvim" },
   { import = "astrocommunity.media.image-nvim" },
+  -- search
+  { import = "astrocommunity.search.nvim-spectre" },
 }

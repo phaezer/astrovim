@@ -22,7 +22,7 @@ snippets/             # custom snippets (LuaSnip)
 
 `lua/plugins/_astrocore.lua`, `_astrolsp.lua`, `_astroui.lua` hold the AstroNvim core/LSP/UI overrides (keymaps, options, icons). Everything else under `lua/plugins/` is a topical plugin group: `ai.lua`, `git.lua`, `lsp.lua`, `treesitter.lua`, `themes.lua`, `lensline.lua`, etc.
 
-## Notable choices
+## Notable Choices
 
 - **Leader**: `<Space>`, localleader `,`
 - **Default colorscheme**: `catppuccin-macchiato` (override with `NVIM_THEME` env var)

@@ -55,19 +55,18 @@ return {
     "allaman/kustomize.nvim",
     dependencies = {
       "nvim-neo-tree/neo-tree.nvim",
-      "L3MON4D3/LuaSnip",
       {
         "AstroNvim/astrocore",
         opts = {
           mappings = {
             n = {
-              ["<leader>kv"] = { "<cmd>KustomizeValidate<cr>", desc = "Run kubeconform" },
-              ["<leader>kd"] = { "<cmd>KustomizeDepreciations<cr>", desc = "Run kubent" },
+              ["<leader>kuv"] = { "<cmd>KustomizeValidate<cr>", desc = "Run kubeconform" },
+              ["<leader>kud"] = { "<cmd>KustomizeDepreciations<cr>", desc = "Run kubent" },
               ["<leader>ku"] = { desc = "Kustomize" },
-              ["<leader>kb"] = { "<cmd>KustomizeBuild<cr>", desc = "Kustomize Build" },
-              ["<leader>kk"] = { "<cmd>KustomizeListKinds<cr>", desc = "Kustomize List Kinds" },
-              ["<leader>kp"] = { "<cmd>KustomizePrintResources<cr>", desc = "Kustomize Print Resources" },
-              ["<leader>kl"] = { "<cmd>KustomizeListResources<cr>", desc = "Kustomize List Resources" },
+              ["<leader>kub"] = { "<cmd>KustomizeBuild<cr>", desc = "Kustomize Build" },
+              ["<leader>kuk"] = { "<cmd>KustomizeListKinds<cr>", desc = "Kustomize List Kinds" },
+              ["<leader>kup"] = { "<cmd>KustomizePrintResources<cr>", desc = "Kustomize Print Resources" },
+              ["<leader>kul"] = { "<cmd>KustomizeListResources<cr>", desc = "Kustomize List Resources" },
             },
           },
         },
@@ -76,7 +75,7 @@ return {
     ft = "yaml",
     opts = {
       enable_key_mappings = false,
-      enable_lua_snip = true,
+      enable_lua_snip = false,
       run = {
         validate = {
           cmd = "kubeconform",

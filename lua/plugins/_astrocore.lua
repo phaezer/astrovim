@@ -57,9 +57,27 @@ return {
     mappings = {
       -- first key is the mode
       n = {
+        -- smart find with leader leader
+        ["<Leader><Leader>"] = {
+          function() require("snacks").picker.smart() end,
+          desc = "Find buffers/recent/files",
+        },
+
         -- navigate buffer tabs
         ["]b"] = { function() require("astrocore.buffer").nav(vim.v.count1) end, desc = "Next buffer" },
         ["[b"] = { function() require("astrocore.buffer").nav(-vim.v.count1) end, desc = "Previous buffer" },
+
+        -- macro remap
+        ["q"] = { "<nop>" },
+        ["Q"] = { "q", desc = "record macro" },
+        ["<C-Q>"] = { "Q", desc = "replay macro" },
+
+        -- lsp keys
+        ["<Leader>."] = {
+          function() vim.lsp.buf.code_action() end,
+          desc = "LSP code action",
+        },
+
         -- mappings seen under group name "Buffer"
         ["<Leader>bd"] = {
           function()
@@ -78,17 +96,50 @@ return {
         -- write buffer
         ["<A-w>"] = { "<cmd>write<cr>", desc = "write buffer" },
 
-        -- macro remap
-        ["q"] = { "<nop>" },
-        ["Q"] = { "q", desc = "record macro" },
-        ["<C-Q>"] = { "Q", desc = "replay macro" },
+        -- tabs
+        ["<Leader>T"] = { desc = "Tabs" },
+        ["<Leader>Tt"] = { "<cmd>tabnew<cr>", desc = "New tab" },
+        ["<Leader>Tq"] = { "<cmd>tabclose<cr>", desc = "Close tab" },
+        ["<Leader>To"] = { "<cmd>tabonly<cr>", desc = "Close other tabs" },
+        ["<Leader>Tm"] = { "<cmd>tabmove<cr>", desc = "Move tab" },
+        ["<Leader>Tn"] = { "<cmd>tabnext<cr>", desc = "Next tab" },
+        ["<Leader>Tp"] = { "<cmd>tabprevious<cr>", desc = "Previous tab" },
+        ["<Leader>Tb"] = { "<cmd>tab %<cr>", desc = "Open buffer to new tab" },
+        ["<Leader>Ts"] = { "<cmd>tab split<cr>", desc = "Tab split" },
 
-        -- exapand / shrink windows
+        --  windows
+        ["<C-w>["] = {
+          function()
+            local current_buffer = vim.api.nvim_get_current_buf()
+            if vim.fn.tabpagenr "$" > 1 then
+              vim.cmd "close" -- Close window in current tab
+              vim.cmd "tabnext" -- Move to the next tab
+              vim.cmd "vsplit" -- Open a split
+              vim.api.nvim_set_current_buf(current_buffer)
+            else
+              vim.notify("No other tabs to move the window to", vim.log.levels.WARN)
+            end
+          end,
+          desc = "Move window to the next tab",
+        },
+        ["<C-w>]"] = {
+          function()
+            local current_buffer = vim.api.nvim_get_current_buf()
+            if vim.fn.tabpagenr "$" > 1 then
+              vim.cmd "close" -- Close window in current tab
+              vim.cmd "tabprevious" -- Move to the previous tab
+              vim.cmd "vsplit" -- Open a split
+              vim.api.nvim_set_current_buf(current_buffer)
+            else
+              vim.notify("No other tabs to move the window to", vim.log.levels.WARN)
+            end
+          end,
+          desc = "Move window to the previous tab",
+        },
         ["<A-Left>"] = {
           function() require("smart-splits").resize_left() end,
           desc = "Resize window left",
         },
-
         ["<A-Right>"] = {
           function() require("smart-splits").resize_right() end,
           desc = "Resize window right",
@@ -128,6 +179,38 @@ return {
           end,
           desc = "Toggle cursorcolumn",
         },
+
+        -- terminal commands
+        ["<Leader>tr"] = { "<cmd>ToggleTermSetName<cr>", desc = "Rename Terminal" },
+        ["<Leader>ts"] = { "<cmd>TermSelect<cr>", desc = "Select Terminal" },
+        ["<Leader>t1v"] = { "<cmd>1ToggleTerm direction=vertical<cr>", desc = "Toggle Terminal 1 Vertical" },
+        ["<Leader>t1h"] = { "<cmd>1ToggleTerm direction=horizontal<cr>", desc = "Toggle Terminal 1 Horizontal" },
+        ["<Leader>t1f"] = { "<cmd>1ToggleTerm direction=float<cr>", desc = "Toggle Terminal 1 Floating" },
+        ["<Leader>t2v"] = { "<cmd>2ToggleTerm direction=vertical<cr>", desc = "Toggle Terminal 2 Vertical" },
+        ["<Leader>t2h"] = { "<cmd>2ToggleTerm direction=horizontal<cr>", desc = "Toggle Terminal 2 Horizontal" },
+        ["<Leader>t2f"] = { "<cmd>2ToggleTerm direction=float<cr>", desc = "Toggle Terminal 2 Floating" },
+        ["<Leader>t3v"] = { "<cmd>3ToggleTerm direction=vertical<cr>", desc = "Toggle Terminal 3 Vertical" },
+        ["<Leader>t3h"] = { "<cmd>3ToggleTerm direction=horizontal<cr>", desc = "Toggle Terminal 3 Horizontal" },
+        ["<Leader>t3f"] = { "<cmd>3ToggleTerm direction=float<cr>", desc = "Toggle Terminal 3 Floating" },
+        ["<Leader>t4v"] = { "<cmd>4ToggleTerm direction=vertical<cr>", desc = "Toggle Terminal 4 Vertical" },
+        ["<Leader>t4h"] = { "<cmd>4ToggleTerm direction=horizontal<cr>", desc = "Toggle Terminal 4 Horizontal" },
+        ["<Leader>t4f"] = { "<cmd>4ToggleTerm direction=float<cr>", desc = "Toggle Terminal 4 Floating" },
+        ["<Leader>t5v"] = { "<cmd>5ToggleTerm direction=vertical<cr>", desc = "Toggle Terminal 5 Vertical" },
+        ["<Leader>t5h"] = { "<cmd>5ToggleTerm direction=horizontal<cr>", desc = "Toggle Terminal 5 Horizontal" },
+        ["<Leader>t5f"] = { "<cmd>5ToggleTerm direction=float<cr>", desc = "Toggle Terminal 5 Floating" },
+        ["<Leader>t6v"] = { "<cmd>6ToggleTerm direction=vertical<cr>", desc = "Toggle Terminal 6 Vertical" },
+        ["<Leader>t6h"] = { "<cmd>6ToggleTerm direction=horizontal<cr>", desc = "Toggle Terminal 6 Horizontal" },
+        ["<Leader>t6f"] = { "<cmd>6ToggleTerm direction=float<cr>", desc = "Toggle Terminal 6 Floating" },
+        ["<Leader>t7v"] = { "<cmd>7ToggleTerm direction=vertical<cr>", desc = "Toggle Terminal 7 Vertical" },
+        ["<Leader>t7h"] = { "<cmd>7ToggleTerm direction=horizontal<cr>", desc = "Toggle Terminal 7 Horizontal" },
+        ["<Leader>t7f"] = { "<cmd>7ToggleTerm direction=float<cr>", desc = "Toggle Terminal 7 Floating" },
+        ["<Leader>t8v"] = { "<cmd>8ToggleTerm direction=vertical<cr>", desc = "Toggle Terminal 8 Vertical" },
+        ["<Leader>t8h"] = { "<cmd>8ToggleTerm direction=horizontal<cr>", desc = "Toggle Terminal 8 Horizontal" },
+        ["<Leader>t8f"] = { "<cmd>8ToggleTerm direction=float<cr>", desc = "Toggle Terminal 8 Floating" },
+        ["<Leader>t9v"] = { "<cmd>9ToggleTerm direction=vertical<cr>", desc = "Toggle Terminal 9 Vertical" },
+        ["<Leader>t9h"] = { "<cmd>9ToggleTerm direction=horizontal<cr>", desc = "Toggle Terminal 9 Horizontal" },
+        ["<Leader>t9f"] = { "<cmd>9ToggleTerm direction=float<cr>", desc = "Toggle Terminal 9 Floating" },
+
         -- showbreak toggle
         ["<Leader>uB"] = {
           function()
@@ -155,9 +238,8 @@ return {
         -- indent but keep selection
         ["<"] = { "<gv", desc = "indent left" },
         [">"] = { ">gv", desc = "indent right" },
-
-        -- move lines
       },
+
       i = {
         --use h,j,k,l to nav in insert mode
         ["<A-h>"] = { "<Left>" },
@@ -165,8 +247,10 @@ return {
         ["<A-k>"] = { "<Up>" },
         ["<A-l>"] = { "<Left>" },
       },
+
       t = {
         ["<esc><esc>"] = { "<C-\\><C-n>", desc = "Exit terminal mode" },
+        ["<A-r>"] = { "<cmd>ToggleTermSetName<cr>", desc = "Set Terminal Name" },
       },
     },
   },

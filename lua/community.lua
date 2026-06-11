@@ -22,7 +22,7 @@ return {
   -- { import = "astrocommunity.pack.json" },
   { import = "astrocommunity.pack.html-css" },
   { import = "astrocommunity.pack.prettier" },
-  { import = "astrocommunity.programming-language-support.kulala-nvim" },
+  -- { import = "astrocommunity.programming-language-support.kulala-nvim" },
   -- { import = "astrocommunity.pack.rainbow-delimiter-indent-blankline" },
   -- editing
   { import = "astrocommunity.editing-support.conform-nvim" },

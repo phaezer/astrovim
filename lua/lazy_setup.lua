@@ -17,6 +17,7 @@ require("lazy").setup({
   -- Configure any other `lazy.nvim` configuration options here
   install = { colorscheme = { "astrotheme", "habamax" } },
   ui = { backdrop = 100 },
+  git = { timeout = 5000 }, -- increase git clone timeout, default is 1000 (1 second)
   performance = {
     rtp = {
       -- disable some rtp plugins, add more to your liking

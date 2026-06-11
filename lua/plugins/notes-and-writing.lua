@@ -82,17 +82,20 @@ return {
   -- NOTE: zen mode for distraction free writing
   {
     "folke/zen-mode.nvim",
+    lazy = false,
     dependencies = {
       {
         "AstroNvim/astrocore",
         opts = {
           mappings = {
-            n = { ["<leader>Z"] = { "<cmd>ZenMode<cr>", desc = "Zen Mode" } },
+            n = {
+              ["<Leader>Z"] = { "<cmd>ZenMode<cr>", desc = "Zen Mode" },
+              ["<C-z>"] = { "<cmd>ZenMode<cr>", desc = "Zen Mode" },
+            },
           },
         },
       },
     },
-    cmd = { "ZenMode" },
     opts = {
       plugins = {
         twilight = { enabled = false },

@@ -4,9 +4,9 @@ return {
     config = function(plugin, opts)
       -- include the default astronvim config that calls the setup call
       require "astronvim.plugins.configs.luasnip"(plugin, opts)
-      -- load snippets paths
+      -- load custom snippets paths
       require("luasnip.loaders.from_vscode").lazy_load {
-        paths = { vim.fn.stdpath "config" .. "/snippets/vscode" },
+        paths = { vim.fn.stdpath "config" .. "/snippets" },
       }
     end,
   },

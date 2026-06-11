@@ -55,6 +55,12 @@ g.terminal_color_13 = "#f5c2e7"
 g.terminal_color_14 = "#94e2d5"
 g.terminal_color_15 = "#a6adc8"
 
+vim.opt.winblend = 100
+vim.opt.pumblend = 100
+g.neovide_floating_blur_amount_x = 30
+g.neovide_floating_blur_amount_y = 30
+
 -- neovide cmd+v = paste, cmd+c = copy
 vim.api.nvim_set_keymap("n", "<D-v>", "+p", { noremap = true, silent = true })
+vim.api.nvim_set_keymap("i", "<D-v>", "+p", { noremap = true, silent = true })
 vim.api.nvim_set_keymap("n", "<D-c>", "+y", { noremap = true, silent = true })

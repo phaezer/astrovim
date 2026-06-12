@@ -30,6 +30,7 @@ return {
   -- NOTE: provides auto schema detection
   {
     "cenk1cenk2/schema-companion.nvim",
+    enabled = false,
     dependencies = {
       "nvim-lua/plenary.nvim",
       {

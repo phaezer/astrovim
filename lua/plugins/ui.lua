@@ -67,7 +67,7 @@ return {
         },
       },
       lsp = {
-        progress = { enabled = false }, -- progress is in lualine
+        progress = { enabled = false }, -- progress is shown in
         -- override markdown rendering so that **cmp** and other plugins use **Treesitter**
         override = {
           ["vim.lsp.util.convert_input_to_markdown_lines"] = true,
@@ -170,6 +170,12 @@ return {
         },
       },
     },
+  },
+
+  -- NOTE: displays lsp progress in bottom right
+  {
+    "j-hui/fidget.nvim",
+    opts = {},
   },
 
   -- NOTE: hover adds better context for hovering

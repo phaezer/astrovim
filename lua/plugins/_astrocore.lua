@@ -59,8 +59,29 @@ return {
       n = {
         -- smart find with leader leader
         ["<Leader><Leader>"] = {
-          function() require("snacks").picker.smart() end,
+          function() Snacks.picker.smart() end,
           desc = "Find buffers/recent/files",
+        },
+
+        ["<Leader>fT"] = {
+          function() Snacks.picker.todo_comments { keywords = { "TODO", "FIX" } } end,
+          desc = "Find TODO comments",
+        },
+
+        ["<Leader>fN"] = {
+          function()
+            Snacks.picker.todo_comments {
+              keywords = {
+                "NOTE",
+                "DOC",
+                "HACK",
+                "PERF",
+                "WARN",
+                "TEST",
+              },
+            }
+          end,
+          desc = "Find NOTE comments",
         },
 
         -- navigate buffer tabs
@@ -183,37 +204,47 @@ return {
         -- terminal commands
         ["<Leader>tr"] = { "<cmd>ToggleTermSetName<cr>", desc = "Rename Terminal" },
         ["<Leader>ts"] = { "<cmd>TermSelect<cr>", desc = "Select Terminal" },
-        ["<Leader>t1v"] = { "<cmd>1ToggleTerm direction=vertical<cr>", desc = "Toggle Terminal 1 Vertical" },
-        ["<Leader>t1h"] = { "<cmd>1ToggleTerm direction=horizontal<cr>", desc = "Toggle Terminal 1 Horizontal" },
-        ["<Leader>t1f"] = { "<cmd>1ToggleTerm direction=float<cr>", desc = "Toggle Terminal 1 Floating" },
-        ["<Leader>t2v"] = { "<cmd>2ToggleTerm direction=vertical<cr>", desc = "Toggle Terminal 2 Vertical" },
-        ["<Leader>t2h"] = { "<cmd>2ToggleTerm direction=horizontal<cr>", desc = "Toggle Terminal 2 Horizontal" },
-        ["<Leader>t2f"] = { "<cmd>2ToggleTerm direction=float<cr>", desc = "Toggle Terminal 2 Floating" },
-        ["<Leader>t3v"] = { "<cmd>3ToggleTerm direction=vertical<cr>", desc = "Toggle Terminal 3 Vertical" },
-        ["<Leader>t3h"] = { "<cmd>3ToggleTerm direction=horizontal<cr>", desc = "Toggle Terminal 3 Horizontal" },
-        ["<Leader>t3f"] = { "<cmd>3ToggleTerm direction=float<cr>", desc = "Toggle Terminal 3 Floating" },
-        ["<Leader>t4v"] = { "<cmd>4ToggleTerm direction=vertical<cr>", desc = "Toggle Terminal 4 Vertical" },
-        ["<Leader>t4h"] = { "<cmd>4ToggleTerm direction=horizontal<cr>", desc = "Toggle Terminal 4 Horizontal" },
-        ["<Leader>t4f"] = { "<cmd>4ToggleTerm direction=float<cr>", desc = "Toggle Terminal 4 Floating" },
-        ["<Leader>t5v"] = { "<cmd>5ToggleTerm direction=vertical<cr>", desc = "Toggle Terminal 5 Vertical" },
-        ["<Leader>t5h"] = { "<cmd>5ToggleTerm direction=horizontal<cr>", desc = "Toggle Terminal 5 Horizontal" },
-        ["<Leader>t5f"] = { "<cmd>5ToggleTerm direction=float<cr>", desc = "Toggle Terminal 5 Floating" },
-        ["<Leader>t6v"] = { "<cmd>6ToggleTerm direction=vertical<cr>", desc = "Toggle Terminal 6 Vertical" },
-        ["<Leader>t6h"] = { "<cmd>6ToggleTerm direction=horizontal<cr>", desc = "Toggle Terminal 6 Horizontal" },
-        ["<Leader>t6f"] = { "<cmd>6ToggleTerm direction=float<cr>", desc = "Toggle Terminal 6 Floating" },
-        ["<Leader>t7v"] = { "<cmd>7ToggleTerm direction=vertical<cr>", desc = "Toggle Terminal 7 Vertical" },
-        ["<Leader>t7h"] = { "<cmd>7ToggleTerm direction=horizontal<cr>", desc = "Toggle Terminal 7 Horizontal" },
-        ["<Leader>t7f"] = { "<cmd>7ToggleTerm direction=float<cr>", desc = "Toggle Terminal 7 Floating" },
-        ["<Leader>t8v"] = { "<cmd>8ToggleTerm direction=vertical<cr>", desc = "Toggle Terminal 8 Vertical" },
-        ["<Leader>t8h"] = { "<cmd>8ToggleTerm direction=horizontal<cr>", desc = "Toggle Terminal 8 Horizontal" },
-        ["<Leader>t8f"] = { "<cmd>8ToggleTerm direction=float<cr>", desc = "Toggle Terminal 8 Floating" },
-        ["<Leader>t9v"] = { "<cmd>9ToggleTerm direction=vertical<cr>", desc = "Toggle Terminal 9 Vertical" },
-        ["<Leader>t9h"] = { "<cmd>9ToggleTerm direction=horizontal<cr>", desc = "Toggle Terminal 9 Horizontal" },
-        ["<Leader>t9f"] = { "<cmd>9ToggleTerm direction=float<cr>", desc = "Toggle Terminal 9 Floating" },
+        ["<Leader>tt"] = { "<cmd>ToggleTerm direction=tab<cr>", desc = "ToggleTerm Tab" },
+        ["<Leader>t1v"] = { "<cmd>1ToggleTerm direction=vertical<cr>", desc = "ToggleTerm 1 Vertical" },
+        ["<Leader>t1h"] = { "<cmd>1ToggleTerm direction=horizontal<cr>", desc = "ToggleTerm 1 Horizontal" },
+        ["<Leader>t1f"] = { "<cmd>1ToggleTerm direction=float<cr>", desc = "ToggleTerm 1 Floating" },
+        ["<Leader>t1t"] = { "<cmd>1ToggleTerm direction=tab<cr>", desc = "ToggleTerm 1 Tab" },
+        ["<Leader>t2v"] = { "<cmd>2ToggleTerm direction=vertical<cr>", desc = "ToggleTerm 2 Vertical" },
+        ["<Leader>t2h"] = { "<cmd>2ToggleTerm direction=horizontal<cr>", desc = "ToggleTerm 2 Horizontal" },
+        ["<Leader>t2f"] = { "<cmd>2ToggleTerm direction=float<cr>", desc = "ToggleTerm 2 Floating" },
+        ["<Leader>t2t"] = { "<cmd>2ToggleTerm direction=tab<cr>", desc = "ToggleTerm 2 Tab" },
+        ["<Leader>t3v"] = { "<cmd>3ToggleTerm direction=vertical<cr>", desc = "ToggleTerm 3 Vertical" },
+        ["<Leader>t3h"] = { "<cmd>3ToggleTerm direction=horizontal<cr>", desc = "ToggleTerm 3 Horizontal" },
+        ["<Leader>t3f"] = { "<cmd>3ToggleTerm direction=float<cr>", desc = "ToggleTerm 3 Floating" },
+        ["<Leader>t4v"] = { "<cmd>4ToggleTerm direction=vertical<cr>", desc = "ToggleTerm 4 Vertical" },
+        ["<Leader>t4h"] = { "<cmd>4ToggleTerm direction=horizontal<cr>", desc = "ToggleTerm 4 Horizontal" },
+        ["<Leader>t4f"] = { "<cmd>4ToggleTerm direction=float<cr>", desc = "ToggleTerm 4 Floating" },
+        ["<Leader>t4t"] = { "<cmd>4ToggleTerm direction=tab<cr>", desc = "ToggleTerm 4 Tab" },
+        ["<Leader>t5v"] = { "<cmd>5ToggleTerm direction=vertical<cr>", desc = "ToggleTerm 5 Vertical" },
+        ["<Leader>t5h"] = { "<cmd>5ToggleTerm direction=horizontal<cr>", desc = "ToggleTerm 5 Horizontal" },
+        ["<Leader>t5f"] = { "<cmd>5ToggleTerm direction=float<cr>", desc = "ToggleTerm 5 Floating" },
+        ["<Leader>t5t"] = { "<cmd>5ToggleTerm direction=tab<cr>", desc = "ToggleTerm 5 Tab" },
+        ["<Leader>t6v"] = { "<cmd>6ToggleTerm direction=vertical<cr>", desc = "ToggleTerm 6 Vertical" },
+        ["<Leader>t6h"] = { "<cmd>6ToggleTerm direction=horizontal<cr>", desc = "ToggleTerm 6 Horizontal" },
+        ["<Leader>t6f"] = { "<cmd>6ToggleTerm direction=float<cr>", desc = "ToggleTerm 6 Floating" },
+        ["<Leader>t6t"] = { "<cmd>6ToggleTerm direction=tab<cr>", desc = "ToggleTerm 6 Tab" },
+        ["<Leader>t7v"] = { "<cmd>7ToggleTerm direction=vertical<cr>", desc = "ToggleTerm 7 Vertical" },
+        ["<Leader>t7h"] = { "<cmd>7ToggleTerm direction=horizontal<cr>", desc = "ToggleTerm 7 Horizontal" },
+        ["<Leader>t7f"] = { "<cmd>7ToggleTerm direction=float<cr>", desc = "ToggleTerm 7 Floating" },
+        ["<Leader>t7t"] = { "<cmd>7ToggleTerm direction=tab<cr>", desc = "ToggleTerm 7 Tab" },
+        ["<Leader>t8v"] = { "<cmd>8ToggleTerm direction=vertical<cr>", desc = "ToggleTerm 8 Vertical" },
+        ["<Leader>t8h"] = { "<cmd>8ToggleTerm direction=horizontal<cr>", desc = "ToggleTerm 8 Horizontal" },
+        ["<Leader>t8f"] = { "<cmd>8ToggleTerm direction=float<cr>", desc = "ToggleTerm 8 Floating" },
+        ["<Leader>t8t"] = { "<cmd>8ToggleTerm direction=tab<cr>", desc = "ToggleTerm 8 Tab" },
+        ["<Leader>t9v"] = { "<cmd>9ToggleTerm direction=vertical<cr>", desc = "ToggleTerm 9 Vertical" },
+        ["<Leader>t9h"] = { "<cmd>9ToggleTerm direction=horizontal<cr>", desc = "ToggleTerm 9 Horizontal" },
+        ["<Leader>t9f"] = { "<cmd>9ToggleTerm direction=float<cr>", desc = "ToggleTerm 9 Floating" },
+        ["<Leader>t9t"] = { "<cmd>9ToggleTerm direction=tab<cr>", desc = "ToggleTerm 9 Tab" },
 
         -- showbreak toggle
         ["<Leader>uB"] = {
           function()
+            ---@diagnostic disable-next-line: undefined-field
             if vim.opt.showbreak._value == "" then
               vim.opt.showbreak = "↪ "
               vim.notify("Showbreak enabled", vim.log.levels.INFO)

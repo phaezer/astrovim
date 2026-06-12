@@ -15,6 +15,7 @@ return {
   -- NOTE: Highlights todo, notes, etc in comments
   {
     "folke/todo-comments.nvim",
+    lazy = false,
     opts = {
       keywords = {
         FIX = {

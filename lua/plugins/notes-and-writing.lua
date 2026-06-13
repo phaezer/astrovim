@@ -218,4 +218,41 @@ return {
       },
     },
   },
+
+  --- NOTE: provides a diagraph picker
+
+  {
+    "srackham/digraph-picker.nvim",
+    dependencies = {
+      "nvim-telescope/telescope.nvim",
+    },
+    lazy = false,
+    version = "*",
+    config = function()
+      local picker = require "digraph-picker"
+      picker.setup()
+      vim.keymap.set(
+        { "i", "n" },
+        "<C-k><C-k>",
+        picker.insert_digraph,
+        { noremap = true, silent = true, desc = "Digraph picker" }
+      )
+    end,
+    specs = {
+      "astrocommunity/astrocore",
+      opts = {
+        mappings = {
+          n = {
+            ["<Leader>fd"] = {
+              function()
+                local picker = require "digraph-picker"
+                picker.insert_digraph()
+              end,
+              desc = "Find Digraph",
+            },
+          },
+        },
+      },
+    },
+  },
 }

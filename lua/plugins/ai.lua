@@ -286,20 +286,19 @@ return {
           opts.mappings.v[prefix] = { desc = require("astroui").get_icon("CodeCompanion", 1, true) .. "CodeCompanion" }
           opts.mappings.n[prefix .. "c"] = { "<cmd>CodeCompanionChat Toggle<cr>", desc = "Toggle chat" }
           opts.mappings.v[prefix .. "c"] = { "<cmd>CodeCompanionChat Toggle<cr>", desc = "Toggle chat" }
-          opts.mappings.n[prefix .. "l"] = { "<cmd>CodeCompanionCLI<cr>", desc = "Toggle chat" }
-          opts.mappings.v[prefix .. "l"] = {
+          opts.mappings.n[prefix .. "l"] = { "<cmd>CodeCompanionCLI<cr>", desc = "Toggle CLI chat" }
+          opts.mappings.v[prefix .. "s"] = {
             function() return require("codecompanion").cli("#{this}", { focus = true }) end,
             desc = "Add selection to CLI",
           }
-          opts.mappings.v[prefix .. "L"] = {
-            function() return require("codecompanion").cli("#{this}", { focus = false }) end,
-            desc = "Add selection to CLI (don't focus)",
+          opts.mappings.v[prefix .. "b"] = {
+            function() return require("codecompanion").cli("#{buffer}", { focus = true }) end,
+            desc = "Add buffer to CLI",
           }
           opts.mappings.n[prefix .. "p"] = { "<cmd>CodeCompanionActions<cr>", desc = "Open action palette" }
           opts.mappings.v[prefix .. "p"] = { "<cmd>CodeCompanionActions<cr>", desc = "Open action palette" }
-          opts.mappings.n[prefix .. "q"] = { "<cmd>CodeCompanion<cr>", desc = "Open inline assistant" }
           opts.mappings.v[prefix .. "q"] = { "<cmd>CodeCompanion<cr>", desc = "Open inline assistant" }
-          opts.mappings.n[prefix .. "b"] = { "<cmd>CodeCompanion<cr>", desc = "Open inline assistant" }
+          opts.mappings.n[prefix .. "q"] = { "<cmd>CodeCompanion<cr>", desc = "Open inline assistant" }
           opts.mappings.v[prefix .. "a"] = { "<cmd>CodeCompanionChat Add<cr>", desc = "Add selection to chat" }
         end,
       },

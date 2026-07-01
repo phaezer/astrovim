@@ -66,10 +66,6 @@ return {
         daily_notes = {
           folder = "daily",
         },
-        completion = {
-          nvim_cmp = astrocore.is_available "nvim-cmp",
-          blink = astrocore.is_available "blink",
-        },
         frontmatter = {
           enabled = true,
           func = require("obsidian.builtin").frontmatter,
@@ -114,7 +110,7 @@ return {
   {
     "preservim/vim-textobj-quote",
     lazy = false,
-    dependencies = {
+    specs = {
       {
         "AstroNvim/astrocore",
         opts = {
@@ -132,7 +128,7 @@ return {
   -- NOTE: wrapper for vale.io
   {
     "marcelofern/vale.nvim",
-    dependencies = {
+    specs = {
       {
         "AstroNvim/astrocore",
         opts = {
@@ -151,7 +147,7 @@ return {
   -- NOTE: adds wraps at a specific column
   {
     "rickhowe/wrapwidth",
-    dependencies = {
+    specs = {
       {
         "AstroNvim/astrocore",
         opts = {
@@ -183,7 +179,7 @@ return {
   -- this extends the plugin as installed from astrocommunity
   {
     "OXY2DEV/markview.nvim",
-    dependencies = {
+    specs = {
       {
         "AstroNvim/astrocore",
         opts = {

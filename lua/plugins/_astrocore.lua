@@ -59,7 +59,7 @@ return {
       n = {
         -- smart find with leader leader
         ["<Leader><Leader>"] = {
-          function() Snacks.picker.smart() end,
+          function() require("snacks").picker.smart() end,
           desc = "Find buffers/recent/files",
         },
 
@@ -157,19 +157,19 @@ return {
           end,
           desc = "Move window to the previous tab",
         },
-        ["<A-Left>"] = {
+        ["<S-Left>"] = {
           function() require("smart-splits").resize_left() end,
           desc = "Resize window left",
         },
-        ["<A-Right>"] = {
+        ["<S-Right>"] = {
           function() require("smart-splits").resize_right() end,
           desc = "Resize window right",
         },
-        ["<A-Up>"] = {
+        ["<S-Up>"] = {
           function() require("smart-splits").resize_up() end,
           desc = "Resize window up",
         },
-        ["<A-Down>"] = {
+        ["<S-Down>"] = {
           function() require("smart-splits").resize_down() end,
           desc = "Resize window down",
         },

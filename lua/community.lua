@@ -33,6 +33,9 @@ return {
   { import = "astrocommunity.editing-support.undotree" },
   { import = "astrocommunity.editing-support.refactoring-nvim" },
   { import = "astrocommunity.editing-support.rustowl" },
+  -- { import = "astrocommunity.editing-support.mini-operators" },
+  -- { import = "astrocommunity.editing-support.nvim-context-vt" },
+
   -- completion
   { import = "astrocommunity.completion.blink-cmp" },
   { import = "astrocommunity.completion.copilot-lua" },

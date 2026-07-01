@@ -299,7 +299,13 @@ return {
           opts.mappings.v[prefix .. "p"] = { "<cmd>CodeCompanionActions<cr>", desc = "Open action palette" }
           opts.mappings.v[prefix .. "q"] = { "<cmd>CodeCompanion<cr>", desc = "Open inline assistant" }
           opts.mappings.n[prefix .. "q"] = { "<cmd>CodeCompanion<cr>", desc = "Open inline assistant" }
+          opts.mappings.v[prefix .. "?"] = { "<cmd>CodeCompanion /explain<cr>", desc = "Explain selection" }
+          opts.mappings.v[prefix .. "f"] = { "<cmd>CodeCompanion /fix<cr>", desc = "Fix selection" }
+          opts.mappings.v[prefix .. "l"] =
+            { "<cmd>CodeCompanion /lsp<cr>", desc = "Explain LSP diagnostics for the selection" }
           opts.mappings.v[prefix .. "a"] = { "<cmd>CodeCompanionChat Add<cr>", desc = "Add selection to chat" }
+          opts.mappings.n[prefix .. "gc"] =
+            { "<cmd>CodeCompanion #{buffer} write git commit<cr>", desc = "Write git commit from buffer contents" }
         end,
       },
       {

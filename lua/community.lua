@@ -26,7 +26,6 @@ return {
   -- { import = "astrocommunity.pack.rainbow-delimiter-indent-blankline" },
   -- editing
   { import = "astrocommunity.editing-support.conform-nvim" },
-  { import = "astrocommunity.editing-support.auto-save-nvim" },
   { import = "astrocommunity.editing-support.nvim-treesitter-context" },
   { import = "astrocommunity.editing-support.treesj" },
   { import = "astrocommunity.editing-support.yanky-nvim" },

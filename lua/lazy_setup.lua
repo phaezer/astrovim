@@ -12,12 +12,28 @@ require("lazy").setup({
     },
   },
   { import = "community" },
-  { import = "plugins" },
+  { import = "plugins/ai" },
+  { import = "plugins/astro-nvim" },
+  { import = "plugins/completion" },
+  { import = "plugins/editing" },
+  { import = "plugins/file-explorers" },
+  { import = "plugins/git" },
+  { import = "plugins/lsp" },
+  { import = "plugins/notes-and-writing" },
+  { import = "plugins/platform-engineering-support" },
+  { import = "plugins/programming-support" },
+  { import = "plugins/search" },
+  { import = "plugins/snippets" },
+  { import = "plugins/syntax" },
+  { import = "plugins/terminal" },
+  { import = "plugins/themes" },
+  { import = "plugins/ui" },
 } --[[@as LazySpec]], {
   -- Configure any other `lazy.nvim` configuration options here
   install = { colorscheme = { "astrotheme", "habamax" } },
   ui = { backdrop = 100 },
   git = { timeout = 5000 }, -- increase git clone timeout, default is 1000 (1 second)
+  concurrency = 10, -- limit the number of concurrent tasks
   performance = {
     rtp = {
       -- disable some rtp plugins, add more to your liking

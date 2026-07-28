@@ -50,3 +50,5 @@ Optional environment:
 - `stylua` (`.stylua.toml`), `selene` (`selene.toml`), `cspell` (`cspell.json`) for formatting/linting/spell-check
 - `.neoconf.json` for project-local Neovim settings
 - `lazy-lock.json` pins plugin versions — commit changes after `:Lazy update`
+
+

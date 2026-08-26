@@ -50,14 +50,5 @@ return {
       ---@type CatppuccinOptions
       opts = { integrations = { overseer = true } },
     },
-    {
-      "nvim-neotest/neotest",
-      optional = true,
-      opts = {
-        consumers = {
-          overseer = require "neotest.consumers.overseer",
-        },
-      },
-    },
   },
 }

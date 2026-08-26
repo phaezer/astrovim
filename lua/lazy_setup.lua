@@ -26,6 +26,7 @@ require("lazy").setup({
   { import = "plugins/snippets" },
   { import = "plugins/syntax" },
   { import = "plugins/terminal" },
+  { import = "plugins/testing" },
   { import = "plugins/themes" },
   { import = "plugins/ui" },
 } --[[@as LazySpec]], {

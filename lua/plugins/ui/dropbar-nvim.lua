@@ -16,6 +16,11 @@ return {
         },
       },
     },
+    sources = {
+      path = {
+        max_depth = 5,
+      },
+    },
   },
   specs = {
     {

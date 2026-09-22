@@ -5,11 +5,11 @@ return {
   opts = {
     flavour = "frappe",
     styles = { -- Handles the styles of general hi groups (see `:h highlight-args`):
-      comments = {},
+      comments = { "italic" },
       conditionals = { "italic" },
       loops = { "italic " },
       -- functions = { "bold" },
-      keywords = { "italic" },
+      -- keywords = { "italic" },
       -- strings = {},
       -- variables = {},
       -- numbers = {},

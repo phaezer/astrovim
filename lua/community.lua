@@ -36,7 +36,7 @@ return {
   -- { import = "astrocommunity.editing-support.nvim-context-vt" },
 
   -- completion
-  { import = "astrocommunity.completion.blink-cmp" },
+  -- { import = "astrocommunity.completion.blink-cmp" },
   -- { import = "astrocommunity.completion.copilot-lua" },
   { import = "astrocommunity.completion.blink-copilot" },
   { import = "astrocommunity.completion.cmp-spell" },

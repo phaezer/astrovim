@@ -14,6 +14,7 @@ require("lazy").setup({
   { import = "community" },
   { import = "plugins/ai" },
   { import = "plugins/astro-nvim" },
+  { import = "plugins/database" },
   { import = "plugins/completion" },
   { import = "plugins/editing" },
   { import = "plugins/file-explorers" },

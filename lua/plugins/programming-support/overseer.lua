@@ -12,7 +12,9 @@ return {
   ---@param opts overseer.Config
   opts = function(_, opts)
     local astrocore = require "astrocore"
+    ---@diagnostic disable-next-line: inject-field
     if astrocore.is_available "toggleterm.nvim" then opts.strategy = "toggleterm" end
+    ---@diagnostic disable-next-line: inject-field
     opts.task_list = {
       bindings = {
         ["<C-l>"] = false,

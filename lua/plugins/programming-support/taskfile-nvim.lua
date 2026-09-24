@@ -1,6 +1,7 @@
 -- NOTE: adds Taskfile command running support
 ---@type LazySpec
 return {
-  "dasvh/taskfile.nvim",
-  config = function() require("taskfile").setup() end,
+  "s0cks/taskfile.nvim",
+  opts = {},
+  config = function(_, opts) require("taskfile").setup(opts) end,
 }

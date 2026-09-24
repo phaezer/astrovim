@@ -292,9 +292,8 @@ return {
         ["<Leader>k"] = { desc = " Platform Tools" },
         -- copilot
         ["<Leader>P"] = { desc = " Copilot" },
-        -- db tools 
+        -- db tools
         ["<Leader>$"] = { desc = " DB Tools" },
-      },
       },
 
       v = {

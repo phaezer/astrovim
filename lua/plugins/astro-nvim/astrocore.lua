@@ -80,12 +80,10 @@ return {
           function() require("snacks").picker.smart() end,
           desc = "Find buffers/recent/files",
         },
-
         ["<Leader>fT"] = {
           function() Snacks.picker.todo_comments { keywords = { "TODO", "FIX" } } end,
           desc = "Find TODO comments",
         },
-
         ["<Leader>fN"] = {
           function()
             Snacks.picker.todo_comments {
@@ -101,7 +99,10 @@ return {
           end,
           desc = "Find NOTE comments",
         },
-
+        ["<Leader>fH"] = {
+          function() Snacks.picker.highlights() end,
+          desc = "Find highlights",
+        },
         -- navigate buffer tabs
         ["]b"] = { function() require("astrocore.buffer").nav(vim.v.count1) end, desc = "Next buffer" },
         ["[b"] = { function() require("astrocore.buffer").nav(-vim.v.count1) end, desc = "Previous buffer" },
@@ -290,8 +291,6 @@ return {
         ["<Leader>j"] = { desc = " Writing Tools" },
         -- platform ops (kubernetes, docker, etc)
         ["<Leader>k"] = { desc = " Platform Tools" },
-        -- copilot
-        ["<Leader>P"] = { desc = " Copilot" },
         -- db tools
         ["<Leader>$"] = { desc = " DB Tools" },
       },

@@ -10,4 +10,12 @@ return {
       markdown = true,
     },
   },
+  dependencies = {
+    "AstroNvim/astrocore",
+    opts = function(_, opts)
+      local maps = opts.mappings
+      maps.n["P"] = { desc = " Copilot" }
+      maps.v["P"] = { desc = " Copilot" }
+    end,
+  },
 }

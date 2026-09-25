@@ -25,14 +25,6 @@ M.rainbow = {
   },
 }
 
-M.patched_themes = {}
-
---- returns true if the current theme has been patched with additional highlight groups, false otherwise
-function M.theme_is_patched()
-  local current_theme = vim.g.colors_name
-  return M.patched_themes[current_theme] == true
-end
-
 local rb = M.rainbow
 
 -- populate the names
@@ -84,36 +76,22 @@ function M.rainbow.set_hl_groups(opts)
   end
 end
 
----sets a highlight group only if value isn't nil
----@param group string
----@param v table | nil
-local function maybe_set_hl(group, v)
-  if v ~= nil then set_hl(0, group, v) end
-end
-
----patch a theme to include additional highlight groups
----@param pattern string | string[]
----@param opts {rainbow: rainbowHighlightOpts, groups: table} | function
-function M.patch_theme(pattern, opts)
-  vim.api.nvim_create_autocmd("ColorScheme", {
-    pattern = pattern,
-    callback = function()
-      if type(opts) == "function" then opts = opts() end
-      -- rainbow highlights
-      M.rainbow.set_hl_groups(opts.rainbow)
-      for group, value in pairs(opts.groups) do
-        maybe_set_hl(group, value)
-      end
-      M.patched_themes[pattern] = true
-    end,
-  })
-end
-
 -- add colorscheme tweaks
 vim.api.nvim_create_autocmd("ColorScheme", {
   callback = function()
     local normal_bg = M.color("Normal", "bg") or "#000000"
     local normal_fg = M.color("Normal", "fg") or "#ffffff"
+    local function_fg = M.color("Function", "fg")
+
+    -- set rainbow highlights
+    M.rainbow.set_hl_groups {
+      base = function_fg,
+      bg = normal_bg,
+      fg = normal_bg,
+      bg_alpha = 0.3,
+      fg_alpha = 0.8,
+    }
+
     for _, v in pairs {
       "DiagnosticVirtualTextHint",
       "DiagnosticVirtualTextWarn",

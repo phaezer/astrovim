@@ -1,4 +1,7 @@
 -- NOTE: adds support for Obsidian vaults, Markdown links, and more
+
+local attachment_folder = "assets"
+
 ---@type LazySpec
 return {
   "obsidian-nvim/obsidian.nvim",
@@ -12,7 +15,7 @@ return {
       event = "VeryLazy",
       opts = {
         default = {
-          dir_path = "assets",
+          dir_path = attachment_folder,
           -- Use Obsidian-style links: ![[image.png]] instead of ![](image.png)
           use_absolute_path = false,
           relative_to_current_file = true,
@@ -49,7 +52,7 @@ return {
         { path = vim.env.HOME .. "/obsidian/vault" },
         { path = vim.env.HOME .. "/obsidian/writing" },
       },
-      attachments = { folder = "assets" },
+      attachments = { folder = attachment_folder },
       open = {
         use_advanced_uri = true,
       },

@@ -18,7 +18,7 @@ return {
   opts = {
     -- NOTE: disables previews when attaching to buffers, I'd rather manually activate
     preview = {
-      enable = false,
+      enable = true,
       enable_hybrid_mode = false,
     },
     markdown = {

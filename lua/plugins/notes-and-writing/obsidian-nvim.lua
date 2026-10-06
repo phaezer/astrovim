@@ -19,6 +19,26 @@ return {
         },
       },
     },
+    {
+      "folke/snacks.nvim",
+      priority = 1000,
+      lazy = false,
+      opts = {
+        -- Enable the image plugin layout
+        image = {
+          enabled = true,
+          doc = {
+            enabled = true,
+            inline = true,
+          },
+          -- This hook resolves path issues unique to Obsidian's format ![[Image.png]]
+          resolve = function(path, src)
+            local api = require "obsidian.api"
+            if api.path_is_note(path) then return api.resolve_attachment_path(src) end
+          end,
+        },
+      },
+    },
   },
   opts = function(_, opts)
     local astrocore = require "astrocore"

@@ -1,5 +1,7 @@
 ---@type LazySpec
 return {
-  "https://plugins.ejri.dev/mise.nvim",
-  opts = {},
+  "tonyxwz/mise-tools.nvim",
+  opts = {
+    ensure_installed = true,
+  },
 }

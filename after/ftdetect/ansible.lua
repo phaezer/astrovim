@@ -2,6 +2,7 @@ if vim.filetype then
   vim.filetype.add {
     pattern = {
       [".*/defaults/.*%.ya?ml"] = "yaml.ansible",
+      [".*/inventory/.*%.ya?ml"] = "yaml.ansible",
       [".*/host_vars/.*%.ya?ml"] = "yaml.ansible",
       [".*/group_vars/.*%.ya?ml"] = "yaml.ansible",
       [".*/group_vars/.*/.*%.ya?ml"] = "yaml.ansible",
@@ -18,6 +19,8 @@ else
     pattern = {
       "*/defaults/*.yml",
       "*/defaults/*.yaml",
+      "*/inventory/*.yml",
+      "*/inventory/*.yaml",
       "*/host_vars/*.yml",
       "*/host_vars/*.yaml",
       "*/group_vars/*.yml",

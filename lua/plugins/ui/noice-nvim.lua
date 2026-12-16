@@ -8,6 +8,14 @@ return {
     "MunifTanjim/nui.nvim",
     "rcarriga/nvim-notify",
   },
+  config = function(_, opts)
+    -- NB: delay setup with neovide to prevent noice UI errors
+    if vim.g.neovide then
+      vim.defer_fn(function() require("noice").setup(opts) end, 200)
+    else
+      require("noice").setup(opts)
+    end
+  end,
   opts = {
     routes = {
       {

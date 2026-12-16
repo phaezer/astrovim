@@ -20,6 +20,7 @@ require("lazy").setup({
   { import = "plugins/file-explorers" },
   { import = "plugins/git" },
   { import = "plugins/lsp" },
+  { import = "plugins/media" },
   { import = "plugins/notes-and-writing" },
   { import = "plugins/platform-engineering-support" },
   { import = "plugins/programming-support" },

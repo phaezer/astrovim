@@ -14,6 +14,7 @@ return {
     "nvim-treesitter/nvim-treesitter",
     "OXY2DEV/markview.nvim",
     "ravitemer/mcphub.nvim",
+    "vshulcz/deja-vu",
   },
   -- force markview to attach to codecompanion buffers
   init = function()
@@ -92,6 +93,7 @@ return {
       },
     },
     extensions = {
+      deja = { enabled = true },
       mcphub = {
         callback = "mcphub.extensions.codecompanion",
         opts = {

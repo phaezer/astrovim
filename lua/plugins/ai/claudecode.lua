@@ -1,4 +1,4 @@
-local prefix = "<leader>L"
+local prefix = "<leader>al"
 
 ---@type LazySpec
 return {

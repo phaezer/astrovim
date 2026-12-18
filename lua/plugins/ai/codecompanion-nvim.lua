@@ -159,7 +159,7 @@ return {
       "AstroNvim/astrocore",
       opts = function(_, opts)
         if not opts.mappings then opts.mappings = {} end
-        local prefix = "<Leader>a"
+        local prefix = "<Leader>aa"
         opts.mappings.n = opts.mappings.n or {}
         opts.mappings.v = opts.mappings.v or {}
         opts.mappings.n[prefix] = { desc = require("astroui").get_icon("CodeCompanion", 1, true) .. "CodeCompanion" }

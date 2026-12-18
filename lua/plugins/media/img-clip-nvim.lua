@@ -10,7 +10,7 @@ return {
       opts = {
         mappings = {
           n = {
-            ["<Leader>P"] = { "<CMD>PasteImage<CR>", desc = "Paste image from system clipboard" },
+            ["<Leader>V"] = { "<CMD>PasteImage<CR>", desc = "Paste image from system clipboard" },
           },
         },
       },

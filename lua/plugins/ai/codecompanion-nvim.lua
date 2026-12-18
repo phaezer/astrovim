@@ -184,8 +184,33 @@ return {
         opts.mappings.v[prefix .. "l"] =
           { "<cmd>CodeCompanion /lsp<cr>", desc = "Explain LSP diagnostics for the selection" }
         opts.mappings.v[prefix .. "a"] = { "<cmd>CodeCompanionChat Add<cr>", desc = "Add selection to chat" }
+        opts.mappings.n[prefix .. "g"] = { desc = "Git" }
         opts.mappings.n[prefix .. "gc"] =
-          { "<cmd>CodeCompanion #{buffer} write git commit<cr>", desc = "Write git commit from buffer contents" }
+          { "<cmd>CodeCompanion #{buffer} write git commit<cr>", desc = "Write git commit using buffer" }
+        -- TODO: add keymap that opens code companion chat and asks agent to git commit with a comment
+        -- send todo comment to chat
+        opts.mappings.n[prefix .. "T"] = {
+          function()
+            local line = vim.api.nvim_get_current_line()
+            local file = vim.fn.expand "%:."
+            local lnum = vim.api.nvim_win_get_cursor(0)[1]
+
+            -- Strip leading comment characters (e.g., //, --, #, /*)
+            local todo = line:gsub("^%s*[%-%/#%*]+%s*", "")
+
+            require("codecompanion").chat {
+              params = {
+                content = string.format(
+                  "Please implement this TODO in #{buffer} at `%s:%d`:\n\n> %s",
+                  file,
+                  lnum,
+                  todo
+                ),
+              },
+            }
+          end,
+          { desc = "Send TODO comment to CodeCompanion chat" },
+        }
       end,
     },
     {

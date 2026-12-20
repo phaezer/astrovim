@@ -175,6 +175,21 @@ return {
           function() return require("codecompanion").cli("#{buffer}", { focus = true }) end,
           desc = "Add buffer to CLI",
         }
+        opts.mappings.n[prefix .. "T"] = {
+          function()
+            local line = vim.api.nvim_get_current_line()
+            local lnum = vim.api.nvim_win_get_cursor(0)[1]
+            local file = vim.fn.expand "%:."
+            -- strip leading comment markers (--, //, #, /*, *, ;)
+            local todo = vim.trim((line:gsub("^%s*[%-/#%*;]+%s*", "")))
+            if todo == "" then return vim.notify("No TODO comment on this line", vim.log.levels.WARN) end
+            require("codecompanion").cli(
+              string.format("Implement the TODO comment at %s:%d: %s", file, lnum, todo),
+              { focus = true }
+            )
+          end,
+          desc = "Send TODO comment to CLI",
+        }
         opts.mappings.n[prefix .. "p"] = { "<cmd>CodeCompanionActions<cr>", desc = "Open action palette" }
         opts.mappings.v[prefix .. "p"] = { "<cmd>CodeCompanionActions<cr>", desc = "Open action palette" }
         opts.mappings.v[prefix .. "q"] = { "<cmd>CodeCompanion<cr>", desc = "Open inline assistant" }
@@ -185,31 +200,9 @@ return {
           { "<cmd>CodeCompanion /lsp<cr>", desc = "Explain LSP diagnostics for the selection" }
         opts.mappings.v[prefix .. "a"] = { "<cmd>CodeCompanionChat Add<cr>", desc = "Add selection to chat" }
         opts.mappings.n[prefix .. "g"] = { desc = "Git" }
-        opts.mappings.n[prefix .. "gc"] =
-          { "<cmd>CodeCompanion #{buffer} write git commit<cr>", desc = "Write git commit using buffer" }
-        -- TODO: add keymap that opens code companion chat and asks agent to git commit with a comment
-        -- send todo comment to chat
-        opts.mappings.n[prefix .. "T"] = {
-          function()
-            local line = vim.api.nvim_get_current_line()
-            local file = vim.fn.expand "%:."
-            local lnum = vim.api.nvim_win_get_cursor(0)[1]
-
-            -- Strip leading comment characters (e.g., //, --, #, /*)
-            local todo = line:gsub("^%s*[%-%/#%*]+%s*", "")
-
-            require("codecompanion").chat {
-              params = {
-                content = string.format(
-                  "Please implement this TODO in #{buffer} at `%s:%d`:\n\n> %s",
-                  file,
-                  lnum,
-                  todo
-                ),
-              },
-            }
-          end,
-          desc = "Send TODO comment to CodeCompanion chat",
+        opts.mappings.n[prefix .. "gc"] = {
+          "<cmd>CodeCompanion #{buffer} write git commit<cr>",
+          desc = "Write git commit using buffer",
         }
       end,
     },

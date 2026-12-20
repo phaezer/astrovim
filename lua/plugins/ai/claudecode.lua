@@ -1,4 +1,29 @@
+local comments = require "lib.comments"
 local prefix = "<leader>al"
+
+local function implement_todo_from_comment()
+  local buf = vim.api.nvim_get_current_buf()
+  local first, last, body = comments.comment_block(buf)
+  local file = vim.fn.fnamemodify(vim.api.nvim_buf_get_name(buf), ":.")
+  local prompt = string.format(
+    'Implement the TODO in %s (lines %d-%d): "%s". Workflow: '
+      .. "1) Run `git status`; if there are uncommitted changes, stop and tell me. "
+      .. "2) Create and switch to a new branch named todo/<short-kebab-case-summary> with `git switch -c`. "
+      .. "3) Implement the TODO and remove the TODO comment. "
+      .. "4) Run the relevant tests/linters. "
+      .. "5) Commit with a clear message. Do not push.",
+    file,
+    first,
+    last,
+    body
+  )
+
+  local ok, terminal = pcall(require, "claudecode.terminal")
+  if not ok or not terminal.send_to_terminal then
+    return vim.notify("claudecode.terminal.send_to_terminal unavailable; update the plugin", vim.log.levels.ERROR)
+  end
+  terminal.send_to_terminal(prompt)
+end
 
 ---@type LazySpec
 return {
@@ -42,6 +67,12 @@ return {
     { prefix .. "m", "<cmd>ClaudeCodeSelectModel<cr>", desc = "Select Claude model" },
     { prefix .. "b", "<cmd>ClaudeCodeAdd %<cr>", desc = "Add current buffer" },
     { prefix .. "s", "<cmd>ClaudeCodeSend<cr>", mode = "v", desc = "Send to Claude" },
+    {
+      prefix .. "T",
+      function() implement_todo_from_comment() end,
+      mode = "v",
+      desc = "Complete TODO comment",
+    },
     {
       prefix .. "s",
       "<cmd>ClaudeCodeTreeAdd<cr>",

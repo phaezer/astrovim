@@ -1,3 +1,30 @@
+local comments = require "lib.comments"
+
+local function implement_todo_from_comment(opts)
+  opts = opts or { focus = true }
+  local buf = vim.api.nvim_get_current_buf()
+  local first, last, body = comments.comment_block(buf)
+  local file = vim.fn.fnamemodify(vim.api.nvim_buf_get_name(buf), ":.")
+  local prompt = string.format(
+    'Implement the TODO in %s (lines %d-%d): "%s". Workflow: '
+      .. "1) Run `git status`; if there are uncommitted changes, stop and tell me. "
+      .. "2) Create and switch to a new branch named todo/<short-kebab-case-summary> with `git switch -c`. "
+      .. "3) Implement the TODO and remove the TODO comment. "
+      .. "4) Run the relevant tests/linters. "
+      .. "5) Commit with a clear message. Do not push.",
+    file,
+    first,
+    last,
+    body
+  )
+
+  require("codecompanion").cli(prompt, {
+    agent = opts.agent,
+    submit = true, -- press Enter for me
+    focus = opts.focus or true,
+  })
+end
+
 -- NOTE: code companion used for CLI / ACP and inline AI gen
 ---@type LazySpec
 return {
@@ -175,21 +202,6 @@ return {
           function() return require("codecompanion").cli("#{buffer}", { focus = true }) end,
           desc = "Add buffer to CLI",
         }
-        opts.mappings.n[prefix .. "T"] = {
-          function()
-            local line = vim.api.nvim_get_current_line()
-            local lnum = vim.api.nvim_win_get_cursor(0)[1]
-            local file = vim.fn.expand "%:."
-            -- strip leading comment markers (--, //, #, /*, *, ;)
-            local todo = vim.trim((line:gsub("^%s*[%-/#%*;]+%s*", "")))
-            if todo == "" then return vim.notify("No TODO comment on this line", vim.log.levels.WARN) end
-            require("codecompanion").cli(
-              string.format("Implement the TODO comment at %s:%d: %s", file, lnum, todo),
-              { focus = true }
-            )
-          end,
-          desc = "Send TODO comment to CLI",
-        }
         opts.mappings.n[prefix .. "p"] = { "<cmd>CodeCompanionActions<cr>", desc = "Open action palette" }
         opts.mappings.v[prefix .. "p"] = { "<cmd>CodeCompanionActions<cr>", desc = "Open action palette" }
         opts.mappings.v[prefix .. "q"] = { "<cmd>CodeCompanion<cr>", desc = "Open inline assistant" }
@@ -204,6 +216,10 @@ return {
           "<cmd>CodeCompanion #{buffer} write git commit<cr>",
           desc = "Write git commit using buffer",
         }
+        opts.mappings.n[prefix .. "T"] = {
+          function() implement_todo_from_comment { agent = "claude_code" } end,
+          desc = "Implement TODO from comment",
+        }
       end,
     },
     {
@@ -211,7 +227,10 @@ return {
       opts = function(_, opts)
         if not opts.preview then opts.preview = {} end
         if not opts.preview.filetypes then opts.preview.filetypes = { "markdown", "quarto", "rmd" } end
-        opts.preview.filetypes = require("astrocore").list_insert_unique(opts.preview.filetypes, { "codecompanion" })
+        opts.preview.filetypes = require("astrocore").list_insert_unique(
+          opts.preview.filetypes,
+          { "codecompanion", "codecompanion_chat_input" }
+        )
       end,
     },
   },

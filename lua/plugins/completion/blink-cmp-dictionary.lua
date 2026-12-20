@@ -16,7 +16,6 @@ return {
             name = "dictionary",
             min_keyword_length = 3,
             max_items = 5,
-            score_offset = -5,
             opts = {
               dictionary_directories = {
                 vim.fn.stdpath "config" .. "/words",

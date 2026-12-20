@@ -35,7 +35,6 @@ return {
     "ClaudeCodeCloseAllDiffs",
   },
   keys = {
-    { prefix, nil, desc = "Claude Code" },
     { prefix .. "c", "<cmd>ClaudeCode<cr>", desc = "Toggle Claude" },
     { prefix .. "f", "<cmd>ClaudeCodeFocus<cr>", desc = "Focus Claude" },
     { prefix .. "r", "<cmd>ClaudeCode --resume<cr>", desc = "Resume Claude" },

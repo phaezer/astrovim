@@ -34,7 +34,6 @@ return {
     -- enable servers that you already have installed without mason
     servers = {
       "terragrunt_ls",
-      "ruff_lsp",
       "typos_lsp",
     },
     -- customize language server configuration passed to `vim.lsp.config`

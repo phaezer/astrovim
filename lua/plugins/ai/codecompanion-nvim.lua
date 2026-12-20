@@ -209,7 +209,7 @@ return {
               },
             }
           end,
-          { desc = "Send TODO comment to CodeCompanion chat" },
+          desc = "Send TODO comment to CodeCompanion chat",
         }
       end,
     },

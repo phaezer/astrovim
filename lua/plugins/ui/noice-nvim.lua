@@ -42,6 +42,7 @@ return {
         enabled = false,
       },
     },
+    notify = { enabled = false },
     -- you can enable a preset for easier configuration
     presets = {
       bottom_search = true,

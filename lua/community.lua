@@ -38,7 +38,7 @@ return {
   -- completion
   -- { import = "astrocommunity.completion.blink-cmp" },
   -- { import = "astrocommunity.completion.copilot-lua" },
-  { import = "astrocommunity.completion.blink-copilot" },
+  -- { import = "astrocommunity.completion.blink-copilot" },
   { import = "astrocommunity.completion.cmp-spell" },
   { import = "astrocommunity.completion.cmp-git" },
   -- git

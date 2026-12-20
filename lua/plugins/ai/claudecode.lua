@@ -66,7 +66,7 @@ return {
     { prefix .. "C", "<cmd>ClaudeCode --continue<cr>", desc = "Continue Claude" },
     { prefix .. "m", "<cmd>ClaudeCodeSelectModel<cr>", desc = "Select Claude model" },
     { prefix .. "b", "<cmd>ClaudeCodeAdd %<cr>", desc = "Add current buffer" },
-    { prefix .. "s", "<cmd>ClaudeCodeSend<cr>", mode = "v", desc = "Send to Claude" },
+    { prefix .. "a", "<cmd>ClaudeCodeSend<cr>", mode = "v", desc = "Add Selection to Claude" },
     {
       prefix .. "T",
       function() implement_todo_from_comment() end,
@@ -74,13 +74,13 @@ return {
       desc = "Complete TODO comment",
     },
     {
-      prefix .. "s",
+      prefix .. "f",
       "<cmd>ClaudeCodeTreeAdd<cr>",
-      desc = "Add file",
+      desc = "Add file to Claude",
       ft = { "NvimTree", "neo-tree", "oil", "minifiles", "netrw", "snacks_picker_list" },
     },
     -- Diff management
-    { prefix .. "a", "<cmd>ClaudeCodeDiffAccept<cr>", desc = "Accept diff" },
-    { prefix .. "d", "<cmd>ClaudeCodeDiffDeny<cr>", desc = "Deny diff" },
+    { prefix .. "y", "<cmd>ClaudeCodeDiffAccept<cr>", desc = "Accept diff" },
+    { prefix .. "n", "<cmd>ClaudeCodeDiffDeny<cr>", desc = "Deny diff" },
   },
 }

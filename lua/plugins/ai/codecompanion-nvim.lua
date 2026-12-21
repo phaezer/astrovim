@@ -130,6 +130,14 @@ return {
         },
       },
     },
+    skills = {
+      opts = {
+        chat = {
+          enabled = true,
+          autoload = { "i-have-adhd" },
+        },
+      },
+    },
   },
   specs = {
     {

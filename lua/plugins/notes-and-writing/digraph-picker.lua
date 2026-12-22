@@ -23,7 +23,6 @@ return {
       mappings = {
         n = {
           ["<Leader>fd"] = { pick_diagraph, desc = "Find Digraph" },
-          ["<C-k><C-k>"] = { pick_diagraph, desc = "Find Digraph" },
         },
         i = { ["<C-k><C-k>"] = { pick_diagraph, desc = "Find Digraph" } },
       },

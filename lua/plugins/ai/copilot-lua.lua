@@ -13,6 +13,7 @@ return {
   dependencies = {
     "AstroNvim/astrocore",
     opts = function(_, opts)
+      if not opts.mappings then opts.mappings = {} end
       local maps = opts.mappings
       maps.n["P"] = { desc = " Copilot" }
       maps.v["P"] = { desc = " Copilot" }

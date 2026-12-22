@@ -30,13 +30,6 @@ return {
   "coder/claudecode.nvim",
   dependencies = {
     "folke/snacks.nvim",
-    {
-      "AstroNvim/astrocore",
-      opts = function(_, opts)
-        local maps = opts.mappings
-        maps.n[prefix] = { desc = "Claude Code" }
-      end,
-    },
   },
   config = true,
   -- `cmd` lets lazy.nvim create command stubs that load the plugin on first use,
@@ -82,5 +75,14 @@ return {
     -- Diff management
     { prefix .. "y", "<cmd>ClaudeCodeDiffAccept<cr>", desc = "Accept diff" },
     { prefix .. "n", "<cmd>ClaudeCodeDiffDeny<cr>", desc = "Deny diff" },
+  },
+  specs = {
+    {
+      "AstroNvim/astrocore",
+      opts = function(_, opts)
+        if not opts.mappings then opts.mappings = {} end
+        opts.mappings.n[prefix] = { desc = "Claude Code" }
+      end,
+    },
   },
 }

@@ -7,7 +7,8 @@ return {
       "AstroNvim/astrocore",
       ---@param opts AstroCoreOpts
       opts = function(_, opts)
-        local maps = assert(opts.mappings)
+        if not opts.mappings then opts.mappings = {} end
+        local maps = opts.mappings
         local prefix = "<Leader>A"
 
         -- Normal mode mappings
@@ -102,13 +103,7 @@ return {
     { "AstroNvim/astroui", opts = { icons = { Sidekick = "", SidekickBrain = "󰧑" } } },
   },
   opts = {
-    nes = {
-      enabled = true,
-    },
-    cli = {
-      mux = {
-        enabled = false,
-      },
-    },
+    nes = { enabled = true, },
+    cli = { mux = { enabled = false, }, },
   },
 }

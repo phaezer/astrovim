@@ -194,35 +194,34 @@ return {
       "AstroNvim/astrocore",
       opts = function(_, opts)
         if not opts.mappings then opts.mappings = {} end
+        local map = opts.mappings
         local prefix = "<Leader>aa"
-        opts.mappings.n = opts.mappings.n or {}
-        opts.mappings.v = opts.mappings.v or {}
-        opts.mappings.n[prefix] = { desc = require("astroui").get_icon("CodeCompanion", 1, true) .. "CodeCompanion" }
-        opts.mappings.v[prefix] = { desc = require("astroui").get_icon("CodeCompanion", 1, true) .. "CodeCompanion" }
-        opts.mappings.v[prefix .. "a"] = { "<cmd>CodeCompanionChat Add<cr>", desc = "Add selection to chat" }
-        opts.mappings.n[prefix .. "c"] = { "<cmd>CodeCompanionChat Toggle<cr>", desc = "Toggle chat" }
-        opts.mappings.v[prefix .. "c"] = { "<cmd>CodeCompanionChat Toggle<cr>", desc = "Toggle chat" }
-        opts.mappings.n[prefix .. "l"] = { "<cmd>CodeCompanionCLI<cr>", desc = "Toggle CLI chat" }
-        opts.mappings.v[prefix .. "l"] = { "<cmd>CodeCompanionCLI</cmd>", desc = "Add Selection to CLI chat" }
-        opts.mappings.v[prefix .. "b"] = {
+        map.n = opts.mappings.n or {}
+        map.v = opts.mappings.v or {}
+        map.n[prefix] = { desc = require("astroui").get_icon("CodeCompanion", 1, true) .. "CodeCompanion" }
+        map.v[prefix] = { desc = require("astroui").get_icon("CodeCompanion", 1, true) .. "CodeCompanion" }
+        map.v[prefix .. "a"] = { "<cmd>CodeCompanionChat Add<cr>", desc = "Add selection to chat" }
+        map.n[prefix .. "c"] = { "<cmd>CodeCompanionChat Toggle<cr>", desc = "Toggle chat" }
+        map.v[prefix .. "c"] = { "<cmd>CodeCompanionChat Toggle<cr>", desc = "Toggle chat" }
+        map.n[prefix .. "l"] = { "<cmd>CodeCompanionCLI<cr>", desc = "Toggle CLI chat" }
+        map.v[prefix .. "i"] = { "<cmd>CodeCompanionCLI</cmd>", desc = "Add Selection to CLI chat" }
+        map.v[prefix .. "b"] = {
           function() return require("codecompanion").cli("#{buffer}", { focus = true }) end,
           desc = "Add buffer to CLI",
         }
-        opts.mappings.n[prefix .. "p"] = { "<cmd>CodeCompanionActions<cr>", desc = "Open action palette" }
-        opts.mappings.v[prefix .. "p"] = { "<cmd>CodeCompanionActions<cr>", desc = "Open action palette" }
-        opts.mappings.v[prefix .. "q"] = { "<cmd>CodeCompanion<cr>", desc = "Open inline assistant" }
-        opts.mappings.n[prefix .. "q"] = { "<cmd>CodeCompanion<cr>", desc = "Open inline assistant" }
-        opts.mappings.v[prefix .. "?"] = { "<cmd>CodeCompanion /explain<cr>", desc = "Explain selection" }
-        opts.mappings.v[prefix .. "f"] = { "<cmd>CodeCompanion /fix<cr>", desc = "Fix selection" }
-        opts.mappings.v[prefix .. "l"] =
-          { "<cmd>CodeCompanion /lsp<cr>", desc = "Explain LSP diagnostics for the selection" }
-        opts.mappings.v[prefix .. "a"] = { "<cmd>CodeCompanionChat Add<cr>", desc = "Add selection to chat" }
-        opts.mappings.n[prefix .. "g"] = { desc = "Git" }
-        opts.mappings.n[prefix .. "gc"] = {
+        map.n[prefix .. "p"] = { "<cmd>CodeCompanionActions<cr>", desc = "Open action palette" }
+        map.v[prefix .. "p"] = { "<cmd>CodeCompanionActions<cr>", desc = "Open action palette" }
+        map.v[prefix .. "q"] = { "<cmd>CodeCompanion<cr>", desc = "Open inline assistant" }
+        map.n[prefix .. "q"] = { "<cmd>CodeCompanion<cr>", desc = "Open inline assistant" }
+        map.v[prefix .. "?"] = { "<cmd>CodeCompanion /explain<cr>", desc = "Explain selection" }
+        map.v[prefix .. "f"] = { "<cmd>CodeCompanion /fix<cr>", desc = "Fix selection" }
+        map.v[prefix .. "L"] = { "<cmd>CodeCompanion /lsp<cr>", desc = "Explain LSP diagnostics for the selection" }
+        map.n[prefix .. "g"] = { desc = "Git" }
+        map.n[prefix .. "gc"] = {
           "<cmd>CodeCompanion #{buffer} write git commit<cr>",
           desc = "Write git commit using buffer",
         }
-        opts.mappings.n[prefix .. "T"] = {
+        map.n[prefix .. "T"] = {
           function() implement_todo_from_comment { agent = "claude_code" } end,
           desc = "Implement TODO from comment",
         }

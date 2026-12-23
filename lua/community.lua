@@ -17,7 +17,7 @@ return {
   { import = "astrocommunity.pack.terraform" },
   { import = "astrocommunity.pack.typescript" },
   { import = "astrocommunity.pack.sql" },
-  { import = "astrocommunity.pack.toml" },
+  -- { import = "astrocommunity.pack.toml" }, -- installs taplo (deprecated); using tombi instead
   -- { import = "astrocommunity.pack.yaml" },
   -- { import = "astrocommunity.pack.json" },
   { import = "astrocommunity.pack.html-css" },

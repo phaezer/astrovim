@@ -1,29 +1,13 @@
 -- NOTE: A Neovim plugin for interacting with pi - the minimal cli agent.
 ---@type LazySpec
 return {
-  -- TODO: setup pi
-  "pablopunk/pi.nvim",
-  enabled = true,
+  "carderne/pi-nvim",
+  commands = { "Pi", "PiSend", "PiSendFile", "PiSendSelection", "PiSendBuffer", "PiPing" },
   opts = {
-    provider = "anthropic",
-    model = "claude-haiku-4-5",
-    thinking = "minimal", -- be careful, thinking is time-consuming, it's not a great experience if you want simplicity
-    tools = { "bash" },
-    context = {
-      max_bytes = 24000,
-      ask = {
-        surrounding_lines = 80,
-      },
-      selection = {
-        surrounding_lines = 40,
-      },
-      diagnostics = {
-        enabled = false,
-      },
+    {
+      socket_path = nil, -- auto-discover
+      set_default_keymaps = false,
     },
-    skills = true,
-    extensions = true,
-    session = false,
   },
   specs = {
     {
@@ -34,9 +18,13 @@ return {
         opts.mappings.n = opts.mappings.n or {}
         opts.mappings.v = opts.mappings.v or {}
         opts.mappings.n[prefix] = { desc = " pi" }
-        opts.mappings.v[prefix] = { desc = " pi" }
-        opts.mappings.n[prefix .. "a"] = { "<cmd>PiAsk<cr>", desc = "ask pi" }
-        opts.mappings.v[prefix .. "a"] = { "<cmd>PiAsk<cr>", desc = "ask pi (selection)" }
+        opts.mappings.v[prefix] = { desc = " pi" }
+        opts.mappings.n[prefix .. "p"] = { "<cmd>Pi<cr>", desc = "Open Pi" }
+        opts.mappings.n[prefix .. "s"] = { "<cmd>PiSend<cr>", desc = "Send to Pi" }
+        opts.mappings.n[prefix .. "f"] = { "<cmd>PiSendFile<cr>", desc = "Send file to Pi" }
+        opts.mappings.v[prefix .. "s"] = { "<cmd>PiSendSelection<cr>", desc = "Send selection to Pi" }
+        opts.mappings.n[prefix .. "b"] = { "<cmd>PiSendBuffer<cr>", desc = "Send buffer to Pi" }
+        opts.mappings.n[prefix .. "i"] = { "<cmd>PiPing<cr>", desc = "Ping Pi" }
       end,
     },
   },

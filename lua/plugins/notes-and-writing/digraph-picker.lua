@@ -24,7 +24,7 @@ return {
         n = {
           ["<Leader>fd"] = { pick_diagraph, desc = "Find Digraph" },
         },
-        i = { ["<C-k><C-k>"] = { pick_diagraph, desc = "Find Digraph" } },
+        i = { ["<C-=><C-=>"] = { pick_diagraph, desc = "Find Digraph" } },
       },
     },
   },

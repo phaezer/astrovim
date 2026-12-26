@@ -19,3 +19,9 @@
 ((single_quote_scalar) @injection.content
   (#lua-match? @injection.content "{{.*}}")
   (#set! injection.language "jinja"))
+
+((block_scalar) @injection.content
+  (#lua-match? @injection.content "{[%%{]")
+  (#offset! @injection.content 0 1 0 0)
+  (#set! injection.language "jinja"))
+
